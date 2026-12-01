@@ -47,7 +47,7 @@ class MahasiswaNilaiController extends Controller
     {
         $data = $request->validate([
             'q' => ['nullable', 'string', 'max:100'],
-            'status' => ['nullable', 'in:'.implode(',', array_keys(self::STATUS))],
+            'status' => ['nullable', 'in:' . implode(',', array_keys(self::STATUS))],
         ]);
 
         $q = trim($data['q'] ?? '');
@@ -97,8 +97,8 @@ class MahasiswaNilaiController extends Controller
             ->leftJoin('submissions as s', function ($join) use ($userId) {
                 $join->on('s.assignment_id', '=', 'a.id')->where('s.user_id', '=', $userId);
             })
+            // Hanya nilai yang sudah terbit; skor dan feedback draf tidak boleh sampai ke mahasiswa.
             ->leftJoin('grades as g', function ($join) {
-                // Hanya nilai yang sudah diterbitkan dosen yang boleh terlihat mahasiswa.
                 $join->on('g.submission_id', '=', 's.id')->where('g.is_published', '=', true);
             })
             ->whereIn('a.course_id', $courseIds)
@@ -146,7 +146,7 @@ class MahasiswaNilaiController extends Controller
                 'persen' => $punyaNilai ? round(((float) $t->score / $max) * 100) : null,
                 'feedback' => $t->feedback,
                 'dinilaiPada' => $t->graded_at
-                    ? FormatTanggal::ringkas($t->graded_at)
+                    ? FormatTanggal::tanggal($t->graded_at)
                     : null,
             ];
         }
