@@ -97,7 +97,10 @@ class MahasiswaNilaiController extends Controller
             ->leftJoin('submissions as s', function ($join) use ($userId) {
                 $join->on('s.assignment_id', '=', 'a.id')->where('s.user_id', '=', $userId);
             })
-            ->leftJoin('grades as g', 'g.submission_id', '=', 's.id')
+            // Hanya nilai yang sudah terbit; skor dan feedback draf tidak boleh sampai ke mahasiswa.
+            ->leftJoin('grades as g', function ($join) {
+                $join->on('g.submission_id', '=', 's.id')->where('g.is_published', '=', true);
+            })
             ->whereIn('a.course_id', $courseIds)
             ->where('a.status', 'published')
             ->orderBy('a.due_at')
