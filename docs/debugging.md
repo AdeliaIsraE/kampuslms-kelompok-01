@@ -1,6 +1,6 @@
 # Debugging KampusLMS Kelompok-01
 
-Dokumen ini berisi tiga bug yang ditemukan selama pengerjaan proyek KampusLMS, mulai dari masalah yang muncul, penyebabnya, hingga cara memperbaikinya. Setiap bug juga dilengkapi dengan pengujian untuk memastikan perbaikannya berhasil. Adapun bug yang dibahas dalam dokumen ini merupakan beberapa masalah yang ditemukan selama proses pengembangan aplikasi KampusLMS Kelompok-01, antara lain sebagai berikut:
+Dokumen ini berisi empat bug yang ditemukan selama pengerjaan proyek KampusLMS, mulai dari masalah yang muncul, penyebabnya, hingga cara memperbaikinya. Setiap bug juga dilengkapi dengan pengujian untuk memastikan perbaikannya berhasil. Adapun bug yang dibahas dalam dokumen ini merupakan beberapa masalah yang ditemukan selama proses pengembangan aplikasi KampusLMS Kelompok-01, antara lain sebagai berikut:
 
 ## 1. Upload File Gagal di Server (PR #130)
 
@@ -72,4 +72,4 @@ Masalah terjadi karena pengambilan data untuk rekap nilai mahasiswa tidak memeri
 
 **Pengujian Setelah Perbaikan:**
 
-Pengujian dilakukan dengan menjalankan kembali `php artisan test`, khususnya `GradeTest`. Pengujian "nilai yang belum terbit tidak tampil di rekap mahasiswa" harus lolos, dan pengujian "nilai yang sudah terbit tampil di rekap mahasiswa" harus tetap lolos. Hasil ini memastikan nilai draf tersembunyi dari mahasiswa, sedangkan nilai yang sudah terbit tetap tampil normal.
+Pengujian dilakukan dengan menjalankan kembali php artisan test, khususnya GradeTest. Pengujian test_nilai_yang_belum_terbit_tidak_tampil_di_rekap_mahasiswa memastikan catatan feedback dari nilai draf tidak ditampilkan, sedangkan test_nilai_yang_sudah_terbit_tampil_di_rekap_mahasiswa memastikan feedback dari nilai yang telah diterbitkan tampil. Pengujian tersebut mendukung verifikasi visibilitas feedback, tetapi tidak secara khusus memeriksa skor dan IP Sementara.
