@@ -21,8 +21,10 @@ class SubmissionGradeController extends Controller
      * sama dengan form web, supaya perilakunya selalu sama: 201 saat nilai dibuat
      * pertama kali, 200 saat diperbarui.
      *
-     * is_published (opsional): true/false mengubah status tampil ke mahasiswa;
-     * bila tidak dikirim, nilai lama dipertahankan (nilai baru = draft/false).
+     * is_published (opsional): true/false mengubah status tampil ke mahasiswa.
+     * Bila tidak dikirim (kontrak hanya memakai score dan feedback), nilai baru langsung
+     * terbit (tampil ke mahasiswa + notifikasi) dan nilai lama dipertahankan statusnya.
+     * Untuk menyimpan sebagai draft, kirim is_published = false.
      */
     public function update(
         GradeSubmissionRequest $request,

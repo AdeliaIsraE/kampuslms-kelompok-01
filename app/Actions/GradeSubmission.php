@@ -15,7 +15,10 @@ use App\Models\User;
  * Cek $grade->wasRecentlyCreated untuk membedakan 201 (baru) vs 200 (diperbarui).
  *
  * $publish: true/false = ubah status tampil ke mahasiswa (grades.is_published);
- *           null       = jangan sentuh (nilai lama dipertahankan / default DB untuk nilai baru).
+ *           null       = klien tidak mengirimnya (kontrak API hanya mengirim score dan feedback):
+ *                        nilai BARU langsung terbit (tampil ke mahasiswa + notifikasi, sesuai
+ *                        F7 dan F9), sedangkan nilai yang sudah ada dipertahankan statusnya.
+ *                        Menyimpan sebagai draft harus eksplisit: is_published = false.
  */
 class GradeSubmission
 {
@@ -37,6 +40,10 @@ class GradeSubmission
 
         if ($publish !== null) {
             $attributes['is_published'] = $publish;
+        } elseif (! $grade->exists) {
+            // Tanpa ini nilai baru memakai default database (false), sehingga klien yang
+            // hanya mengirim score + feedback menghasilkan nilai tersembunyi tanpa notifikasi.
+            $attributes['is_published'] = true;
         }
 
         // submission_id TIDAK ada di Grade::$fillable, jadi Grade::updateOrCreate(['submission_id' => ...])
