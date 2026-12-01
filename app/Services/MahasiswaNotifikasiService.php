@@ -9,6 +9,7 @@ use App\Models\Submission;
 use App\Models\User;
 use App\Support\FormatNotifikasi;
 use App\Support\FormatTanggal;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -99,7 +100,7 @@ class MahasiswaNotifikasiService
     /**
      * Hanya notifikasi milik mahasiswa ini yang bisa ditandai.
      *
-     * @throws \Illuminate\Database\Eloquent\ModelNotFoundException bila milik orang lain atau tidak ada (jadi 404)
+     * @throws ModelNotFoundException bila milik orang lain atau tidak ada (jadi 404)
      */
     public function tandaiDibaca(User $user, string $id): void
     {
@@ -221,7 +222,7 @@ class MahasiswaNotifikasiService
             'course_code' => $info?->course_code ?? $infoMateri?->course_code,
             'course_name' => $info?->course_name ?? $infoMateri?->course_name,
             'batas' => $info && $info->due_at
-                ? 'Batas ' . FormatTanggal::panjang($info->due_at)
+                ? 'Batas '.FormatTanggal::panjang($info->due_at)
                 : null,
             'at' => $at,
             'lengkap' => FormatTanggal::lengkap($at),

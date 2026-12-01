@@ -17,8 +17,8 @@ class Course extends Model
 
     /** Nilai status di database tetap bahasa Inggris; ini hanya label tampilannya. */
     public const LABEL_STATUS = [
-        'draft'    => 'Draf',
-        'active'   => 'Aktif',
+        'draft' => 'Draf',
+        'active' => 'Aktif',
         'archived' => 'Diarsipkan',
     ];
 

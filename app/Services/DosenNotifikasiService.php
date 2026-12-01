@@ -138,7 +138,7 @@ class DosenNotifikasiService
             ->exists();
 
         if (! $milikDosen) {
-            throw new ModelNotFoundException();
+            throw new ModelNotFoundException;
         }
 
         DB::table('notifikasi_admin_dibaca')->insertOrIgnore([
@@ -240,7 +240,7 @@ class DosenNotifikasiService
         ];
 
         if ($versi > 1) {
-            array_unshift($chips, ['Revisi v' . $versi, 'tone']);
+            array_unshift($chips, ['Revisi v'.$versi, 'tone']);
         }
 
         return [
@@ -255,8 +255,8 @@ class DosenNotifikasiService
             'dinilai' => $dinilai,
             'chips' => $chips,
             'meta' => [
-                'Batas ' . FormatTanggal::panjang($r->assignment_due),
-                'Pukul ' . $at->format('H:i'),
+                'Batas '.FormatTanggal::panjang($r->assignment_due),
+                'Pukul '.$at->format('H:i'),
             ],
             'catatan' => $r->note ? Str::limit($r->note, 160) : null,
             'lampiran' => ['nama' => $r->original_name, 'info' => FormatNotifikasi::ukuran((int) $r->file_size)],
