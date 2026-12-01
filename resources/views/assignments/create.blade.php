@@ -11,7 +11,7 @@
             <p class="admin-form-eyebrow">PENGELOLAAN AKADEMIK</p>
             <h1>Tambah Tugas</h1>
             <p>
-                Buat tugas baru untuk mata kuliah {{ $course->name }}.
+                Tambahkan tugas baru untuk mata kuliah {{ $course->name }}.
                 Lengkapi informasi tugas agar mahasiswa dapat memahami
                 instruksi dan batas waktu pengumpulan.
             </p>

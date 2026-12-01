@@ -41,9 +41,9 @@
                         <p class="mk-list-meta">
                             {{-- Status (draft/published) terlihat oleh dosen dan admin --}}
                             @if (in_array($role, ['dosen', 'admin']))
-                                <span class="mk-chip mk-chip--{{ $assignment->status }}">{{ ucfirst($assignment->status) }}</span>
+                                <span class="mk-chip mk-chip--{{ $assignment->status }}">{{ $assignment->status_label }}</span>
                             @endif
-                            Batas: {{ $assignment->due_at->translatedFormat('d F Y, H:i') }}
+                            Batas waktu: {{ \App\Support\FormatTanggal::panjang($assignment->due_at) }}
                             &middot; Nilai maks. {{ $assignment->max_score }}
                             @if ($assignment->file_path)
                                 &middot; Ada lampiran
@@ -54,11 +54,11 @@
                     @if ($canEdit || $canDelete)
                         <div class="mk-list-actions">
                             @if ($canEdit)
-                                <a href="{{ route($role . '.tugas.edit', $assignment) }}" class="mk-btn-ghost">Edit</a>
+                                <a href="{{ route($role . '.tugas.edit', $assignment) }}" class="mk-btn-ghost">Ubah</a>
                             @endif
                             @if ($canDelete)
                                 <form action="{{ route($role . '.tugas.destroy', $assignment) }}" method="POST"
-                                      onsubmit="return confirm('Yakin ingin menghapus tugas ini?');">
+                                      onsubmit="return confirm('Yakin ingin menghapus tugas ini? Semua pengumpulan mahasiswa beserta berkasnya ikut terhapus permanen.');">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="mk-btn-danger">Hapus</button>

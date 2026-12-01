@@ -1,7 +1,7 @@
 {{--
     Banner atas dashboard (admin, dosen & mahasiswa).
     Pemakaian:
-      <x-dash-hero portal="Portal Dosen" title="Dashboard Dosen" :live="true" search-label="Cari mata kuliah..." />
+      <x-dash-hero portal="Portal Dosen" title="Dasbor Dosen" :live="true" search-label="Cari mata kuliah..." />
     Props:
       portal       : teks kecil di atas judul
       title        : judul halaman (h1)
@@ -23,12 +23,12 @@
 --}}
 @props([
     'portal'      => 'Portal',
-    'title'       => 'Dashboard',
+    'title'       => 'Dasbor',
     'bell'        => true,
     'live'        => false,
     'notif'       => null,
     'searchLabel' => 'Cari mata kuliah...',
-    'sub'         => 'Semoga harimu menyenangkan!',
+    'sub'         => 'Semoga hari Anda menyenangkan!',
     'status'      => null,
     'notifHref'   => null,
     'notifLabel'  => 'Notifikasi',

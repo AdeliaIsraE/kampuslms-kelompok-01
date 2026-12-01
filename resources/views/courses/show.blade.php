@@ -61,12 +61,12 @@
 
                 <div class="mk-meta-item">
                     <span class="mk-meta-label">Dosen Pengampu</span>
-                    <span class="mk-meta-value">{{ $mataKuliah->lecturer->name ?? '-' }}</span>
+                    <span class="mk-meta-value">{{ $mataKuliah->lecturer->name ?? '—' }}</span>
                 </div>
 
                 <div class="mk-meta-item">
                     <span class="mk-meta-label">Status</span>
-                    <span class="mk-meta-value">{{ ucfirst($mataKuliah->status) }}</span>
+                    <span class="mk-meta-value">{{ $mataKuliah->status_label }}</span>
                 </div>
             </div>
 
@@ -129,8 +129,8 @@
                                             <td>{{ $student->nim_nip }}</td>
                                             <td>
                                                 {{ $student->pivot->enrolled_at
-                                                    ? \Illuminate\Support\Carbon::parse($student->pivot->enrolled_at)->format('d M Y')
-                                                    : '-' }}
+                                                    ? \App\Support\FormatTanggal::ringkas($student->pivot->enrolled_at)
+                                                    : '—' }}
                                             </td>
                                             @if ($canEnroll)
                                                 <td class="mk-enroll-actions">
@@ -272,7 +272,7 @@
             @if ($canEdit)
                 <div class="form-actions" style="margin-top:1.5rem;">
                     <a href="{{ route($routePrefix . '.edit', $mataKuliah) }}" class="btn btn-primary">
-                        Edit Mata Kuliah
+                        Ubah Mata Kuliah
                     </a>
                 </div>
             @endif

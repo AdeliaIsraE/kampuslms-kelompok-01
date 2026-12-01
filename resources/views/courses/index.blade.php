@@ -6,7 +6,7 @@
     $mataKuliah hasil paginate() dari Eloquent: setiap elemen adalah OBJEK model.
 
     $routePrefix dikirim controller (mis. 'admin.mata-kuliah') supaya view yang
-    sama melayani admin, dosen, dan mahasiswa. Tombol Tambah/Edit/Hapus hanya
+    sama melayani admin, dosen, dan mahasiswa. Tombol Tambah/Ubah/Hapus hanya
     tampil kalau route-nya ada untuk peran tersebut DAN CoursePolicy mengizinkan.
 
     Flash message (success/error) ditampilkan oleh components/layout.blade.php,
@@ -52,8 +52,8 @@
              jadi dropdown ini tidak ada gunanya bagi mereka. --}}
         @if ($showStatus)
             <select name="status" class="mk-filter-select">
-                <option value="">-- Semua Status --</option>
-                @foreach (['draft' => 'Draft', 'active' => 'Active', 'archived' => 'Archived'] as $value => $label)
+                <option value="">Semua status</option>
+                @foreach (\App\Models\Course::LABEL_STATUS as $value => $label)
                     <option value="{{ $value }}" @selected(request('status') === $value)>{{ $label }}</option>
                 @endforeach
             </select>
@@ -65,7 +65,7 @@
 
         @if ($isFiltering)
             <a href="{{ route($routePrefix . '.index') }}" class="mk-filter-reset">
-                Reset
+                Atur Ulang
             </a>
         @endif
     </form>
@@ -107,7 +107,7 @@
 
                             {{-- Status (draft/active/archived) terlihat oleh admin dan dosen --}}
                             @if ($showStatus)
-                                <span class="mk-status mk-status--{{ $mk->status }}">{{ ucfirst($mk->status) }}</span>
+                                <span class="mk-status mk-status--{{ $mk->status }}">{{ $mk->status_label }}</span>
                             @endif
 
                             <span class="mk-grid-arrow" aria-hidden="true">&#10132;</span>
@@ -115,7 +115,7 @@
 
                         <div class="mk-grid-body">
                             <h2 class="mk-grid-title">{{ $mk->name }}</h2>
-                            <p class="mk-grid-meta">{{ $mk->sks }} SKS &middot; {{ $mk->lecturer->name ?? '-' }}</p>
+                            <p class="mk-grid-meta">{{ $mk->sks }} SKS &middot; {{ $mk->lecturer->name ?? '—' }}</p>
                         </div>
                     </a>
 
@@ -125,7 +125,7 @@
                         <div class="mk-grid-actions">
                             @if ($canEdit)
                                 <a href="{{ route($routePrefix . '.edit', $mk) }}" class="mk-action-edit">
-                                    Edit
+                                    Ubah
                                 </a>
                             @endif
 
@@ -134,7 +134,7 @@
                                      dan berkas di disk (lihat CourseController@destroy). Tidak bisa dibatalkan. --}}
                                 <form action="{{ route($routePrefix . '.destroy', $mk) }}" method="POST"
                                       class="mk-action-form"
-                                      onsubmit="return confirm('Hapus mata kuliah ini? Semua materi, tugas, pengumpulan, nilai, dan berkas di dalamnya ikut terhapus permanen.');">
+                                      onsubmit="return confirm('Yakin ingin menghapus mata kuliah ini? Semua materi, tugas, pengumpulan, nilai, dan berkas di dalamnya ikut terhapus permanen.');">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="mk-action-delete">

@@ -1,10 +1,10 @@
-<x-layout title="Edit Pengguna">
+<x-layout title="Ubah Pengguna">
 
     <div class="admin-form-page">
 
         <header class="admin-form-heading">
-            <p class="admin-form-eyebrow">ADMINISTRATOR / KELOLA USER</p>
-            <h1>Edit Pengguna</h1>
+            <p class="admin-form-eyebrow">ADMINISTRATOR / KELOLA PENGGUNA</p>
+            <h1>Ubah Pengguna</h1>
             <p>Perbarui informasi akun pengguna di dalam sistem KampusLMS.</p>
         </header>
 
@@ -26,7 +26,7 @@
                     <h2>Informasi Pengguna</h2>
                     <p>Ubah informasi berikut untuk memperbarui akun ini.</p>
                 </div>
-                <span class="admin-form-tag">EDIT USER</span>
+                <span class="admin-form-tag">UBAH PENGGUNA</span>
             </div>
 
             <form
@@ -105,7 +105,7 @@
                     </label>
 
                     <select name="role" id="role" class="form-control">
-                        <option value="">-- Pilih Peran --</option>
+                        <option value="">Pilih peran</option>
                         <option value="admin" {{ old('role', $user->role) === 'admin' ? 'selected' : '' }}>Admin</option>
                         <option value="dosen" {{ old('role', $user->role) === 'dosen' ? 'selected' : '' }}>Dosen</option>
                         <option value="mahasiswa" {{ old('role', $user->role) === 'mahasiswa' ? 'selected' : '' }}>Mahasiswa</option>
@@ -113,7 +113,7 @@
 
                     @if ($user->is(auth()->user()))
                         <small class="form-hint">
-                            Anda sedang mengedit akun Anda sendiri, jadi peran tidak dapat diubah.
+                            Anda sedang mengubah akun Anda sendiri, jadi peran tidak dapat diubah.
                         </small>
                     @endif
                 </div>
@@ -135,7 +135,7 @@
                     >
 
                     <small class="form-hint">
-                        Digunakan sebagai nama pengguna saat login dan wajib diisi untuk semua peran.
+                        Digunakan sebagai nama pengguna saat masuk dan wajib diisi untuk semua peran.
                     </small>
                 </div>
 

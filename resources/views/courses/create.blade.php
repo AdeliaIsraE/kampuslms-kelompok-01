@@ -50,8 +50,8 @@
                     </label>
 
                     <select name="status" id="status" class="form-control">
-                        <option value="">-- Pilih Status --</option>
-                        @foreach (['draft' => 'Draft', 'active' => 'Active', 'archived' => 'Archived'] as $value => $label)
+                        <option value="">Pilih status</option>
+                        @foreach (\App\Models\Course::LABEL_STATUS as $value => $label)
                             <option value="{{ $value }}" @selected(old('status', 'draft') === $value)>
                                 {{ $label }}
                             </option>
@@ -130,7 +130,7 @@
                     </label>
 
                     <select name="lecturer_id" id="lecturer_id" class="form-control">
-                        <option value="">-- Pilih Dosen --</option>
+                        <option value="">Pilih dosen</option>
                         @foreach ($lecturers as $lecturer)
                             <option value="{{ $lecturer->id }}" @selected((int) old('lecturer_id') === $lecturer->id)>
                                 {{ $lecturer->name }} ({{ $lecturer->nim_nip }})

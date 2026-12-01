@@ -44,13 +44,13 @@
 
             <div>
                 <dt>Terdaftar Sejak</dt>
-                <dd>{{ $user->created_at?->format('d M Y, H:i') ?? '—' }}</dd>
+                <dd>{{ \App\Support\FormatTanggal::panjang($user->created_at) ?? '—' }}</dd>
             </div>
         </dl>
 
         <div class="form-actions">
             <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-primary">
-                Edit
+                Ubah
             </a>
 
             <a href="{{ route('admin.users.index') }}" class="btn btn-secondary">

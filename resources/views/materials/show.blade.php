@@ -26,11 +26,11 @@
                 </div>
                 <div class="mk-meta-item">
                     <span class="mk-meta-label">Diunggah oleh</span>
-                    <span class="mk-meta-value">{{ $material->uploader->name ?? '-' }}</span>
+                    <span class="mk-meta-value">{{ $material->uploader->name ?? '—' }}</span>
                 </div>
                 <div class="mk-meta-item">
                     <span class="mk-meta-label">Tanggal</span>
-                    <span class="mk-meta-value">{{ $material->created_at->translatedFormat('d F Y') }}</span>
+                    <span class="mk-meta-value">{{ \App\Support\FormatTanggal::tanggal($material->created_at) }}</span>
                 </div>
             </div>
 
@@ -56,12 +56,12 @@
                 @endif
 
                 @if ($canEdit)
-                    <a href="{{ route($role . '.materi.edit', $material) }}" class="mk-btn-ghost">Edit</a>
+                    <a href="{{ route($role . '.materi.edit', $material) }}" class="mk-btn-ghost">Ubah</a>
                 @endif
 
                 @if ($canDelete)
                     <form action="{{ route($role . '.materi.destroy', $material) }}" method="POST"
-                          onsubmit="return confirm('Yakin ingin menghapus materi ini?');">
+                          onsubmit="return confirm('Yakin ingin menghapus materi ini? Berkas materi ikut terhapus permanen.');">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="mk-btn-danger">Hapus</button>

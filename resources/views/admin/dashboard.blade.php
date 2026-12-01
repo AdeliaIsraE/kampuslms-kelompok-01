@@ -1,6 +1,6 @@
-<x-layout title="Dashboard Admin" role="admin" full-footer>
+<x-layout title="Dasbor Admin" role="admin" full-footer>
 <style>
-/* Statistik utama — khusus Dashboard Admin */
+/* Statistik utama — khusus Dasbor Admin */
 .admin-dashboard .admin-metrics {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -464,7 +464,7 @@
     {{-- HEADER (banner gaya dosen/mahasiswa) --}}
     <x-dash-hero
         portal="KampusLMS / Admin"
-        title="Dashboard"
+        title="Dasbor"
         sub="Pantau data dan aktivitas pembelajaran KampusLMS."
         status="Sistem aktif"
         :bell="false"
@@ -607,7 +607,7 @@
     {{-- CATATAN --}}
     <div class="admin-dashboard-note">
         <span class="admin-dashboard-note__mark">i</span>
-        <p>Data pada dashboard diperbarui langsung dari data KampusLMS.</p>
+        <p>Data pada dasbor diperbarui langsung dari data KampusLMS.</p>
     </div>
 </section>
 </x-layout>

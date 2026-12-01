@@ -58,7 +58,7 @@
                                 <span class="gr-status gr-status--stale">Perlu dinilai ulang</span>
                             @elseif ($grade)
                                 <span class="gr-status {{ $grade->is_published ? 'gr-status--done' : 'gr-status--draft' }}">
-                                    Nilai {{ $grade->score }}
+                                    Nilai {{ \App\Support\FormatAngka::nilai($grade->score) }}
                                 </span>
                             @else
                                 <span class="gr-status gr-status--none">Belum dinilai</span>
@@ -71,7 +71,7 @@
 
                         <div class="gr-body">
                             <p class="mk-list-meta gr-meta">
-                                Dikumpulkan {{ $submission->submitted_at->translatedFormat('d F Y, H:i') }}
+                                Dikumpulkan {{ \App\Support\FormatTanggal::panjang($submission->submitted_at) }}
                                 @if ($submission->is_late)
                                     <strong>(Terlambat)</strong>
                                 @endif
@@ -91,7 +91,7 @@
                                     @foreach ($submission->revisions->sortByDesc('version_number') as $revision)
                                         <li>
                                             Versi {{ $revision->version_number }} &middot;
-                                            {{ $revision->submitted_at->translatedFormat('d F Y, H:i') }}
+                                            {{ \App\Support\FormatTanggal::panjang($revision->submitted_at) }}
                                             @if ($revision->is_late)
                                                 <strong>(Terlambat)</strong>
                                             @endif
@@ -133,7 +133,7 @@
                                     </div>
 
                                     <div class="mk-field">
-                                        <label for="feedback-{{ $submission->id }}" class="mk-label">Feedback (opsional)</label>
+                                        <label for="feedback-{{ $submission->id }}" class="mk-label">Masukan (opsional)</label>
                                         <textarea id="feedback-{{ $submission->id }}" name="feedback" rows="3" maxlength="2000"
                                                   class="mk-input">{{ $isThis ? old('feedback') : $grade?->feedback }}</textarea>
                                     </div>
@@ -158,9 +158,9 @@
                                 {{-- Admin: hanya melihat --}}
                                 @if ($grade)
                                     <p>
-                                        Nilai: {{ $grade->score }} / {{ $max }}
+                                        Nilai: {{ \App\Support\FormatAngka::nilai($grade->score) }} / {{ $max }}
                                         <span class="mk-chip mk-chip--{{ $grade->is_published ? 'published' : 'draft' }}">
-                                            {{ $grade->is_published ? 'Published' : 'Draft' }}
+                                            {{ $grade->is_published ? 'Diterbitkan' : 'Draf' }}
                                         </span>
                                     </p>
                                     @if ($grade->feedback)

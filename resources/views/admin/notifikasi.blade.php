@@ -76,9 +76,9 @@
                     <span class="admin-metric__index">02</span>
                 </div>
                 <div class="admin-metric__number">{{ $ringkasan['tugas'] }}</div>
-                <div class="admin-metric__label">Tugas Dipublikasi</div>
+                <div class="admin-metric__label">Tugas Diterbitkan</div>
                 <div class="admin-metric__caption">
-                    7 hari terakhir, {{ $ringkasan['tugasHariIni'] }} terbit hari ini.
+                    7 hari terakhir, {{ $ringkasan['tugasHariIni'] }} diterbitkan hari ini.
                     Masih ada {{ $ringkasan['tugasDraf'] }} tugas berstatus draf.
                 </div>
             </article>
@@ -123,7 +123,7 @@
 
                         @if ($filterAktif)
                             <a href="{{ route('admin.notifikasi', array_filter(['tab' => $tab === 'semua' ? null : $tab])) }}"
-                               class="notif-btn">Reset</a>
+                               class="notif-btn">Atur Ulang</a>
                         @endif
                     </form>
                 </div>
@@ -131,7 +131,7 @@
                 @if ($belumDibaca > 0)
                     <form method="POST" action="{{ route('admin.notifikasi.dibaca-semua') }}" class="notif-markall">
                         @csrf
-                        <button type="submit" class="notif-btn">Tandai semua dibaca ({{ $belumDibaca }})</button>
+                        <button type="submit" class="notif-btn">Tandai Semua Dibaca ({{ $belumDibaca }})</button>
                     </form>
                 @endif
 
@@ -211,7 +211,7 @@
 
                                         <div class="notif-item__actions">
                                             @if ($item['jenis'] === 'materi')
-                                                <a class="notif-btn notif-btn--primary" href="{{ route('admin.materi.show', $item['id']) }}">Buka Materi</a>
+                                                <a class="notif-btn notif-btn--primary" href="{{ route('admin.materi.show', $item['id']) }}">Lihat Materi</a>
                                             @else
                                                 <a class="notif-btn notif-btn--primary" href="{{ route('admin.tugas.show', $item['id']) }}">Lihat Tugas</a>
                                             @endif
@@ -236,7 +236,7 @@
                             @endif
                         </p>
                         @if ($filterAktif)
-                            <a class="notif-btn" href="{{ route('admin.notifikasi', array_filter(['tab' => $tab === 'semua' ? null : $tab])) }}">Reset filter</a>
+                            <a class="notif-btn" href="{{ route('admin.notifikasi', array_filter(['tab' => $tab === 'semua' ? null : $tab])) }}">Atur Ulang Filter</a>
                         @endif
                     </div>
                 @endforelse
@@ -281,7 +281,7 @@
                     <p class="notif-card__eyebrow">TENGGAT</p>
                     <h2 class="notif-card__title">Batas Waktu Terdekat</h2>
                     <p class="notif-card__desc">
-                        Tugas terbit yang batas pengumpulannya paling dekat.
+                        Tugas diterbitkan yang batas waktunya paling dekat.
                     </p>
 
                     @forelse ($tenggat as $t)
