@@ -100,6 +100,10 @@
                                         </li>
                                     @endforeach
                                 </ul>
+                                @include('assignments._revision_compare_form', [
+                                    'submission' => $submission,
+                                    'revisions'  => $submission->revisions,
+                                ])
                             @endif
 
                             @can('grade', $submission)

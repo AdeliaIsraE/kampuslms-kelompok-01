@@ -210,3 +210,75 @@
 @media (prefers-reduced-motion: reduce) {
     .as-file, .as-card .mk-btn-primary, .as-card .mk-btn-danger { transition: none; }
 }
+
+/* --- perbandingan versi pengumpulan --- */
+.as-compare-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.8rem;
+    margin: 0.8rem 0 1.1rem;
+}
+.as-compare-form__field { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.as-compare-form .mk-btn-primary { padding: 0.6rem 1.35rem; font-weight: 700; border-radius: 12px; }
+.as-compare-owner { margin: 0 0 0.4rem; color: var(--color-ink-soft); }
+.as-compare-note {
+    padding: 0.9rem 1.1rem;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+}
+.as-compare-summary { margin: 0 0 1rem; line-height: 1.6; }
+.as-compare-wrap { overflow-x: auto; border: 1px solid var(--color-border); border-radius: 16px; }
+.as-compare {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    table-layout: fixed;
+}
+.as-compare th,
+.as-compare td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid var(--color-border);
+}
+.as-compare tbody tr:last-child th,
+.as-compare tbody tr:last-child td { border-bottom: 0; }
+.as-compare thead th {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+    background: var(--color-bg);
+}
+.as-compare tbody th { width: 22%; font-weight: 700; color: var(--color-ink); }
+.as-compare td + td,
+.as-compare thead th + th { border-left: 1px solid var(--color-border); }
+.as-compare__diff td { background: color-mix(in srgb, var(--color-primary) 7%, var(--mix-base)); }
+.as-compare__tag {
+    display: block;
+    width: fit-content;
+    margin-top: 0.25rem;
+    padding: 0.1rem 0.5rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--color-primary-text);
+    background: color-mix(in srgb, var(--color-primary) 14%, var(--mix-base));
+    border-radius: 999px;
+}
+.as-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+@media (max-width: 560px) {
+    .as-compare-form { flex-direction: column; align-items: stretch; }
+    .as-compare th, .as-compare td { padding: 0.6rem 0.7rem; }
+    .as-compare tbody th { width: 28%; }
+}

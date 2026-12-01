@@ -71,6 +71,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/pengumpulan/{submission}/unduh', [SubmissionController::class, 'download'])
         ->name('pengumpulan.unduh');
 
+    // Bandingkan dua versi pengumpulan berdampingan (?a=<versi>&b=<versi>).
+    // Otorisasi sama dengan unduh: SubmissionPolicy::view (pemilik, dosen pengampu, admin).
+    Route::get('/pengumpulan/{submission}/revisi/bandingkan', [SubmissionController::class, 'compareRevisions'])
+        ->name('pengumpulan.revisi.bandingkan');
+
     // Unduh berkas pengumpulan versi LAMA (riwayat revisi).
     // scopeBindings(): {revision} hanya di-resolve dari revisi milik {submission}.
     // SubmissionController@downloadRevision juga memeriksa kepemilikannya.
