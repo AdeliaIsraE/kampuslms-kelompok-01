@@ -22,7 +22,7 @@ class Assignment extends Model
 
     /** Nilai status di database tetap bahasa Inggris; ini hanya label tampilannya. */
     public const LABEL_STATUS = [
-        'draft'     => 'Draf',
+        'draft' => 'Draf',
         'published' => 'Diterbitkan',
     ];
 

@@ -148,7 +148,7 @@ class AdminNotifikasiService
             'materi' => Material::query(),
             'tugas' => Assignment::query()->where('status', 'published'),
             'pengumpulan' => Submission::query(),
-            default => throw new ModelNotFoundException(),
+            default => throw new ModelNotFoundException,
         };
 
         $sumber->whereKey($id)->firstOrFail();
@@ -335,8 +335,8 @@ class AdminNotifikasiService
                         ['Tugas Baru', 'tone'],
                     ],
                     'meta' => [
-                        'Batas waktu ' . FormatTanggal::panjang($r->due_at),
-                        'Nilai maks. ' . $r->max_score,
+                        'Batas waktu '.FormatTanggal::panjang($r->due_at),
+                        'Nilai maks. '.$r->max_score,
                         $r->allow_late ? 'Boleh terlambat' : 'Tidak menerima terlambat',
                     ],
                     'catatan' => null,
@@ -379,7 +379,7 @@ class AdminNotifikasiService
                 ];
 
                 if ($versi > 1) {
-                    array_unshift($chips, ['Revisi v' . $versi, 'tone']);
+                    array_unshift($chips, ['Revisi v'.$versi, 'tone']);
                 }
 
                 return $this->bentuk($at, [
@@ -396,7 +396,7 @@ class AdminNotifikasiService
                     'judul' => $r->assignment_title,
                     'chips' => $chips,
                     'meta' => [
-                        'Batas ' . FormatTanggal::panjang($r->assignment_due),
+                        'Batas '.FormatTanggal::panjang($r->assignment_due),
                     ],
                     'catatan' => $r->note ? Str::limit($r->note, 140) : null,
                     'lampiran' => ['nama' => $r->original_name, 'info' => FormatNotifikasi::ukuran((int) $r->file_size)],
