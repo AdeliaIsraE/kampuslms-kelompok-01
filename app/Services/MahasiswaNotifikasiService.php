@@ -7,7 +7,6 @@ use App\Models\Course;
 use App\Models\Submission;
 use App\Models\User;
 use App\Support\FormatNotifikasi;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
 use App\Support\FormatTanggal;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -96,7 +95,7 @@ class MahasiswaNotifikasiService
     /**
      * Hanya notifikasi milik mahasiswa ini yang bisa ditandai.
      *
-     * @throws ModelNotFoundException bila milik orang lain atau tidak ada (jadi 404)
+     * @throws \Illuminate\Database\Eloquent\ModelNotFoundException bila milik orang lain atau tidak ada (jadi 404)
      */
     public function tandaiDibaca(User $user, string $id): void
     {
@@ -185,11 +184,10 @@ class MahasiswaNotifikasiService
             'course_code' => $info?->course_code,
             'course_name' => $info?->course_name,
             'batas' => $info && $info->due_at
-                ? 'Batas '.Carbon::parse($info->due_at)->locale('id')->translatedFormat('j M Y, H:i')
-                ? 'Batas waktu ' . FormatTanggal::panjang($info->due_at)
+                ? 'Batas ' . FormatTanggal::panjang($info->due_at)
                 : null,
             'at' => $at,
-            'lengkap' => FormatTanggal::panjang($at),
+            'lengkap' => FormatTanggal::lengkap($at),
             'relatif' => $lokal->diffForHumans(),
         ];
     }
@@ -234,7 +232,7 @@ class MahasiswaNotifikasiService
         return DB::table('course_user')->select('course_id')->where('user_id', $user->id);
     }
 
-    /** Tugas diterbitkan di mata kuliah yang diikuti, belum lewat batas waktu, dan belum dikumpulkan mahasiswa ini. */
+    /** Tugas terbit di mata kuliah yang diikuti, belum lewat batas waktu, dan belum dikumpulkan mahasiswa ini. */
     private function belumDikumpulkan(User $user)
     {
         return Assignment::query()
