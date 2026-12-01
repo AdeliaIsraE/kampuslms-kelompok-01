@@ -133,22 +133,26 @@ class AssignmentController extends Controller
                 ->first()
             : null;
 
-        // Daftar pengumpulan untuk admin/dosen. Mahasiswa TIDAK pernah memuatnya,
-        // jadi pengumpulan mahasiswa lain tidak mungkin bocor ke halaman.
-        // student & grade di-eager load; relasi balik (assignment, grade->submission)
-        // diisi manual supaya @can('grade', $submission) di dalam loop tidak memicu N+1.
+        // Daftar pengumpulan untuk admin/dosen menggunakan pagination.
+        // Mahasiswa TIDAK pernah memuat daftar pengumpulan mahasiswa lain.
+        // student & grade di-eager load untuk menghindari N+1 query.
         $submissions = collect();
 
         if ($user->role !== 'mahasiswa') {
             $submissions = $assignment->submissions()
                 ->with(['student', 'grade', 'revisions'])
                 ->orderBy('submitted_at')
-                ->get()
-                ->each(function ($submission) use ($assignment) {
-                    $submission->setRelation('assignment', $assignment);
-                    // GradePolicy::update membaca $grade->submission->assignment->course.
-                    $submission->grade?->setRelation('submission', $submission);
-                });
+                ->paginate(10)
+                ->withQueryString();
+
+            // Relasi balik diisi manual agar @can('grade', $submission)
+            // dan GradePolicy tidak memicu N+1 query.
+            $submissions->getCollection()->each(function ($submission) use ($assignment) {
+                $submission->setRelation('assignment', $assignment);
+
+                // GradePolicy::update membaca $grade->submission->assignment->course.
+                $submission->grade?->setRelation('submission', $submission);
+            });
         }
 
         return view('assignments.show', [

@@ -1,3 +1,4 @@
+
 <x-layout title="Kelola Pengguna">
 
     <div class="users-header">
@@ -11,7 +12,7 @@
         </a>
     </div>
 
-    {{-- Pencarian & filter peran (GET, supaya bisa di-bookmark dan ikut pagination) --}}
+    {{-- Pencarian & filter peran --}}
     <form method="GET" action="{{ route('admin.users.index') }}" class="users-filter">
         <input
             type="search"
@@ -94,12 +95,19 @@
                 Menampilkan {{ $users->firstItem() }}–{{ $users->lastItem() }} dari {{ $users->total() }} pengguna
             </p>
 
-            {{-- Markup bootstrap-4 dipilih karena proyek ini tidak memakai Tailwind --}}
             {{ $users->links('pagination::bootstrap-4') }}
 
         @else
 
-            <p class="users-empty">Tidak ada pengguna yang cocok dengan pencarian Anda.</p>
+            @if (request()->filled('q') || request()->filled('role'))
+                <p class="users-empty">
+                    Tidak ada pengguna yang cocok dengan pencarian atau filter yang dipilih.
+                </p>
+            @else
+                <p class="users-empty">
+                    Belum ada pengguna yang terdaftar.
+                </p>
+            @endif
 
         @endif
 

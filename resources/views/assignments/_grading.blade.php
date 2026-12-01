@@ -12,13 +12,16 @@
 @php
     $max = $assignment->max_score;
     $bag = $errors->getBag('grade');
+    $totalSubmissions = $submissions instanceof \Illuminate\Pagination\AbstractPaginator
+        ? $submissions->total()
+        : $submissions->count();
 @endphp
 
 <section class="mk-card gr-panel">
     <div class="mk-body">
         <div class="gr-head">
             <h2 class="gr-title">Pengumpulan Mahasiswa</h2>
-            <span class="gr-count">{{ $submissions->count() }}</span>
+            <span class="gr-count">{{ $totalSubmissions }}</span>
         </div>
 
         @if (session('grade_success'))
@@ -171,6 +174,12 @@
                     </details>
                 @endforeach
             </div>
+
+            @if ($submissions instanceof \Illuminate\Pagination\AbstractPaginator && $submissions->hasPages())
+                <div class="gr-pagination">
+                    {{ $submissions->links('pagination::bootstrap-4') }}
+                </div>
+            @endif
         @endif
     </div>
-</section>  
+</section>
