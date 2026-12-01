@@ -1,6 +1,10 @@
-## Daftar Titik Rawan IDOR (Sebelum)
+# Dokumentasi Keamanan KampusLMS
 
-Tabel ini disusun dari hasil `route:list` dan pembacaan `CourseController` serta `UserController`. Semua route berparameter model saat ini hanya memiliki middleware `web` (session, cookie, CSRF). Parameter `{mata_kuliah}` dan `{user}` sudah memakai route model binding, tetapi binding hanya menjamin data itu ada, bukan bahwa pengguna berhak mengaksesnya.
+Dokumentasi ini menjelaskan kontrol keamanan aplikasi KampusLMS berdasarkan route, controller, middleware, Form Request, Policy, query, dan pengujian yang terkait. Pengamanan berfokus pada autentikasi, pembatasan akses berdasarkan role dan kepemilikan data, validasi input, serta pengamanan file dan endpoint API.
+
+## Daftar Titik Rawan IDOR dan Kontrol Akses
+
+Tabel berikut merangkum route yang memiliki parameter atau data sensitif, model terkait, kewenangan pengguna, serta kontrol akses yang diterapkan untuk mencegah akses tidak sah (Insecure Direct Object Reference/IDOR).
 
 | No | Route | Model | Aksi | Siapa seharusnya boleh | Yang mencegah saat ini | Risiko | Rencana penutup | 
 |----|-----------------------|-------|------|------------------------|------------------------|--------|-----------------|
@@ -65,6 +69,7 @@ Daftar IDOR pada bagian ini juga telah diperbarui dengan menambahkan beberapa ro
 | 33 | `materi/{material}/unduh` | Material | download | Admin, dosen pengampu, atau mahasiswa terdaftar pada mata kuliah aktif | Middleware `auth`. `MaterialController::download()` memanggil `Gate::authorize('view', $material)`. `MaterialPolicy::view()` memeriksa pengelola mata kuliah atau keanggotaan mahasiswa pada mata kuliah berstatus `active`. File disimpan di disk privat dan keberadaan file diperiksa sebelum diunduh. | Pengguna yang menebak ID materi milik pihak lain seharusnya ditolak. Pengguna yang berhak tetap mendapat `404` jika materi bukan berkas atau file tidak ditemukan. | Pemeriksaan akses dan penyimpanan privat sudah diterapkan. |
 | 34 | `tugas/{assignment}/lampiran` | Assignment | download | Admin, dosen pengampu, atau mahasiswa terdaftar pada mata kuliah aktif dengan tugas berstatus `published` | Middleware `auth`. `AssignmentController::download()` memanggil `Gate::authorize('view', $assignment)`. `AssignmentPolicy::view()` membatasi mahasiswa berdasarkan status tugas, status mata kuliah, dan pendaftaran; untuk admin atau dosen, akses bergantung pada `isManagedBy()`. File berada di disk privat dan keberadaannya diperiksa sebelum diunduh. | Mahasiswa yang tidak terdaftar atau mencoba mengunduh lampiran tugas draft seharusnya ditolak. File yang tidak tersedia menghasilkan `404`. | Pemeriksaan Policy dan penyimpanan privat sudah diterapkan. |
 
+
 ## Catatan Penyaringan Data pada Endpoint Index
 
 | Route | Pengaman saat ini | Status |
@@ -73,27 +78,25 @@ Daftar IDOR pada bagian ini juga telah diperbarui dengan menambahkan beberapa ro
 | `admin/users` | Middleware `auth` dan `role:admin` membatasi akses halaman daftar pengguna. `UserController::index()` menggunakan query `User::query()` dengan filter pencarian dan role opsional. | Sudah diterapkan. Hanya admin yang dapat membuka halaman daftar pengguna, dan seluruh admin dapat melihat semua akun sesuai kebutuhan sistem, dengan pilihan filter berdasarkan pencarian atau role. |
 
 
-## Dokumentasi Bukti Pengujian
 
-Tabel berikut berisi daftar pengujian keamanan yang telah dijalankan pada aplikasi KampusLMS beserta lokasi file pengujian dan bukti screenshot hasil pengujian.
+## Dokumentasi Pengujian Keamanan
 
-| No. | Aspek Pengujian | Nama File Test | Bukti Screenshot |
-|-----|-----------------|----------------|------------------|
-| 1 | Autentikasi dan login | `tests/Feature/AuthTest.php` | <img src="image/testaut.png"> |
-| 2 | Pengelolaan mata kuliah | `tests/Feature/CourseTest.php` | <img src="image/testmatkul.png"> |
-| 3 | Pendaftaran mahasiswa | `tests/Feature/EnrollmentTest.php` | <img src="image/testpen.png"> |
-| 4 | Pengelolaan tugas | `tests/Feature/AssignmentTest.php` | <img src="image/testtugas.png"> |
-| 5 | Pengelolaan materi | `tests/Feature/MaterialTest.php` | <img src="image/testmaterial.png"> |
-| 6 | Pengumpulan tugas | `tests/Feature/SubmissionTest.php` | <img src="image/testkumpul.png"> |
-| 7 | Pengelolaan nilai | `tests/Feature/GradeTest.php` | <img src="image/testnilai.png"> |
-| 8 | Notifikasi | `tests/Feature/NotifikasiTest.php` | <img src="image/testnotif.png"> |
+Pengujian mencakup aspek autentikasi, pembatasan akses, pengelolaan mata kuliah, pendaftaran mahasiswa, materi, tugas, submission, penilaian, notifikasi, dan publikasi nilai melalui API.
 
-### Hasil Pengujian
+| No. | Aspek Pengujian | Nama File Test |
+|-----|-----------------|----------------|
+| 1 | Autentikasi dan login | `tests/Feature/AuthTest.php` |
+| 2 | Pengelolaan mata kuliah | `tests/Feature/CourseTest.php` |
+| 3 | Pendaftaran mahasiswa | `tests/Feature/EnrollmentTest.php` |
+| 4 | Pengelolaan tugas | `tests/Feature/AssignmentTest.php` |
+| 5 | Pengelolaan materi | `tests/Feature/MaterialTest.php` |
+| 6 | Pengumpulan tugas | `tests/Feature/SubmissionTest.php` |
+| 7 | Revisi pengumpulan | `tests/Feature/SubmissionRevisionTest.php` |
+| 8 | Pengelolaan nilai | `tests/Feature/GradeTest.php` |
+| 9 | Publikasi nilai melalui API | `tests/Feature/GradeApiPublishTest.php` |
+| 10 | Notifikasi | `tests/Feature/NotifikasiTest.php` |
+| 11 | Pengelolaan enrollment | `tests/Feature/EnrollmentTest.php` |
 
-Pengujian dilakukan menggunakan perintah `php artisan test` dengan hasil:
+### Hasil Pengujian Otomatis
 
-- Total pengujian: 51 test.
-- Berhasil: 51 test.
-- Gagal: 0 test.
-- Assertions: 124.
-- Status: Semua pengujian berhasil dijalankan.
+Pengujian dilakukan menggunakan perintah `php artisan test` dengan hasil: Pengujian otomatis pada lingkungan proyek menghasilkan: **80 test berhasil, 245 assertions, dan 0 test gagal**. Pengujian tersebut mencakup berbagai fungsi aplikasi, termasuk aspek keamanan pada autentikasi, pembatasan akses berdasarkan role dan kepemilikan data, otorisasi pengelolaan mata kuliah, materi, tugas, submission, revisi, penilaian, serta notifikasi. Hasil pengujian menunjukkan bahwa seluruh test yang dijalankan berhasil sesuai dengan skenario dan assertion yang ditetapkan.

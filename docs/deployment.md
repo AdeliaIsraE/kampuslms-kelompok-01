@@ -5,7 +5,7 @@
 | Komponen | Nilai |
 |---|---|
 | Platform | Railway (deploy berbasis Dockerfile) |
-| Region / sumber daya | (isi dari Settings service di Railway) |
+| Region / sumber daya | US East (Virginia, USA) |
 | Sistem operasi image | Debian (image resmi `php:8.4-apache`) |
 | PHP | 8.4.27 |
 | Laravel | 12.71.0 |
@@ -67,7 +67,7 @@ Buka service aplikasi → tab **Variables** → **Raw Editor**, lalu isi:
 ```env
 APP_NAME="KampusLMS"
 APP_ENV="production"
-APP_KEY="base64:V9BW7df7eg4p5pSvU622bF9YWoYFuq0CLslXSvsOPeo="
+APP_KEY="<isi APP_KEY milik deployment>"  
 APP_DEBUG="false"
 APP_URL="https://kampuslms-kelompok-01-production-aa7edd62.up.railway.app"
 DB_CONNECTION="mysql"
@@ -90,7 +90,7 @@ LOG_LEVEL="error"
 3. Bila diminta port, isi **`8080`** (port default yang dipakai `docker/start.sh`
    bila variabel `PORT` tidak ada).
 4. Railway menerbitkan domain `*.up.railway.app` dengan sertifikat HTTPS otomatis.
-Pengalihan HTTP ke HTTPS ditangani oleh Railway. Pengujiannya ada di bagian
+Pengalihan HTTP ke HTTPS ditangani oleh Railway. Pengujian pengalihan dan HTTPS dilakukan pada bagian 3.5.
  
 ### 2.7 Deploy pertama dan migrasi otomatis
  
@@ -208,8 +208,7 @@ menyentuh otorisasi, jalankan ulang `scripts/test-authz.sh` terhadap produksi
 - **Lewat CLI:** `railway logs` menampilkan log deployment terbaru.
 - **Di dalam container:** `railway ssh`, lalu `supervisorctl status` untuk
   melihat status proses.
-(Tambahkan contoh nyata satu baris log galat yang pernah Anda baca dan artinya.)
-x
+
 
 ## 5. Daftar periksa keamanan produksi
 Diuji pada: <tanggal 11 November 2026, jam 5:28> — domain: https://kampuslms-kelompok-01-production-aa7edd62.up.railway.app/

@@ -157,7 +157,7 @@ Endpoint koleksi menggunakan pagination dan format:
 
 ### `POST /auth/login`
 
-Login bersifat publik dan mengembalikan Sanctum Bearer Token.
+Login bersifat publik dan mengembalikan Sanctum Bearer Token. Client dapat mengirim field `login` berisi email, NIM, atau NIP. Field `email` juga diterima sebagai kompatibilitas, dan implementasi login menggunakannya sebagai identifier (email atau NIM/NIP).
 
 ### Request
 
@@ -166,7 +166,7 @@ curl -X POST "$BASE_URL/auth/login" \
   -H "Accept: application/json" \
   -H "Content-Type: application/json" \
   -d '{
-    "email": "mahasiswa@example.com",
+    "login": "20260001",
     "password": "password",
     "device_name": "Postman"
   }'
@@ -176,9 +176,10 @@ curl -X POST "$BASE_URL/auth/login" \
 
 | Field | Tipe | Wajib | Keterangan |
 |---|---|---|---|
-| `email` | string/email | Ya | Email akun |
+| `login` | string | Ya jika `email` tidak dikirim | Email, NIM, atau NIP akun |
+| `email` | string | Ya jika `login` tidak dikirim | Field kompatibilitas; dapat berisi email, NIM, atau NIP |
 | `password` | string | Ya | Password akun |
-| `device_name` | string | Tidak | Nama perangkat/token |
+| `device_name` | string | Tidak | Nama perangkat/token, maksimal 100 karakter |
 
 ### Response `200 OK`
 
@@ -191,7 +192,6 @@ curl -X POST "$BASE_URL/auth/login" \
       "email": "mahasiswa@example.com",
       "role": "mahasiswa",
       "nim_nip": "20260001"
-    }
   }
 }
 ```
@@ -289,7 +289,7 @@ Daftar mata kuliah disaring berdasarkan role:
 | `q` | Pencarian berdasarkan nama atau kode mata kuliah |
 | `status` | Filter status |
 | `page` | Nomor halaman |
-| `per_page` | Jumlah data per halaman, maksimal 100 |
+| `per_page` | Jumlah data per halaman (default 15, dibatasi 1–100) |
 
 ### Request
 
@@ -325,8 +325,7 @@ curl -X GET "$BASE_URL/courses?q=Pemrograman&status=active&page=1&per_page=10" \
           "email": "dosen@example.com",
           "role": "dosen",
           "nim_nip": "19800101"
-        }
-      },
+        },
       "counts": {
         "materials": 5,
         "assignments": 3
@@ -375,8 +374,7 @@ curl -X GET "$BASE_URL/courses/1" \
         "email": "dosen@example.com",
         "role": "dosen",
         "nim_nip": "19800101"
-      }
-    },
+      },
     "counts": {
       "materials": 5,
       "assignments": 3
@@ -392,7 +390,7 @@ curl -X GET "$BASE_URL/courses/1" \
 
 ### `GET /courses/{id}/materials`
 
-Hanya user yang memiliki akses terhadap mata kuliah yang dapat melihat materi.
+Hanya user yang memiliki akses terhadap mata kuliah yang dapat melihat materi. Endpoint ini mengembalikan daftar metadata materi; endpoint API untuk mengunduh berkas materi tidak tercantum dalam `routes/api.php`.
 
 ### Query Parameter
 
@@ -451,7 +449,7 @@ curl -X GET "$BASE_URL/courses/1/materials?page=1&per_page=15" \
 |---|---|
 | `status` | `draft` atau `published` |
 | `page` | Nomor halaman |
-| `per_page` | Jumlah data per halaman |
+| `per_page` | Jumlah data per halaman (default 15, dibatasi 1–100) |
 
 ### Request
 
@@ -487,7 +485,7 @@ curl -X GET "$BASE_URL/courses/1/assignments?status=published&page=1&per_page=15
 }
 ```
 
-Mahasiswa tidak melihat assignment dengan status `draft`.
+Mahasiswa hanya dapat melihat tugas yang published pada mata kuliah active yang diikutinya; aturan akses detail mengikuti `AssignmentPolicy::view`.
 
 ---
 
@@ -544,7 +542,7 @@ Hanya dosen pemilik/pengampu mata kuliah yang dapat mengubah tugas.
 
 ### Request PUT
 
-Semua field utama wajib dikirim.
+Implementasi API memakai aturan `sometimes` pada semua field update, sehingga hanya field yang dikirim akan divalidasi dan diubah. Perilaku parsial ini berlaku untuk PUT maupun PATCH pada endpoint tersebut.
 
 ```bash
 curl -X PUT "$BASE_URL/assignments/10" \
@@ -657,13 +655,13 @@ curl -X GET "$BASE_URL/assignments/10/submissions?page=1&per_page=15" \
           "email": "mahasiswa@example.com",
           "role": "mahasiswa",
           "nim_nip": "20260001"
-        }
-      },
+        },
       "original_name": "tugas-api.pdf",
       "file_size": 1024000,
       "note": null,
       "submitted_at": "2026-10-10T10:00:00+08:00",
       "is_late": false,
+      "revisions_count": 1,
       "grade": null
     }
   ],
@@ -693,7 +691,8 @@ Request menggunakan `multipart/form-data`.
 curl -X POST "$BASE_URL/assignments/10/submissions" \
   -H "Accept: application/json" \
   -H "Authorization: Bearer $MAHASISWA_TOKEN" \
-  -F "file=@/path/to/tugas-api.pdf"
+  -F "file=@/path/to/tugas-api.pdf" \
+  -F "note=Catatan pengumpulan (opsional)"
 ```
 
 Ukuran file maksimal **10 MB**.
@@ -711,33 +710,27 @@ Ukuran file maksimal **10 MB**.
         "email": "mahasiswa@example.com",
         "role": "mahasiswa",
         "nim_nip": "20260001"
-      }
-    },
+      },
     "original_name": "tugas-api.pdf",
     "file_size": 1024000,
     "note": null,
     "submitted_at": "2026-10-10T10:00:00+08:00",
     "is_late": false,
+    "revisions_count": 1,
     "grade": null
   }
 }
 ```
 
-### Submission duplikat
+### Pengumpulan ulang dan riwayat revisi
 
-Satu mahasiswa hanya dapat memiliki satu submission untuk satu assignment.
+Satu mahasiswa memiliki satu record submission aktif untuk satu assignment. Saat mahasiswa mengumpulkan ulang, record submission aktif diperbarui agar menunjuk pengumpulan terbaru, tetapi setiap versi pengumpulan tetap dicatat pada tabel riwayat revisi (`submission_revisions`). Berkas versi lama tidak langsung dihapus oleh action pengumpulan.
 
-Jika mahasiswa mengirim submission yang sama lagi:
+- Pengumpulan pertama: `201 Created`
+- Pengumpulan ulang: `200 OK`
+- `revisions_count`: jumlah revisi yang dimuat pada response (tersedia pada endpoint daftar submission dan response pengumpulan).
 
-```http
-409 Conflict
-```
-
-```json
-{
-  "message": "Anda sudah mengumpulkan tugas ini."
-}
-```
+Request juga menerima field `note` opsional, berupa teks maksimal 1000 karakter. Berkas wajib berupa PDF, DOC, atau DOCX, maksimal 10 MB. Penentuan waktu pengumpulan dan status terlambat dilakukan server.
 
 ---
 
@@ -760,7 +753,8 @@ curl -X PUT "$BASE_URL/submissions/25/grade" \
   -H "Content-Type: application/json" \
   -d '{
     "score": 85,
-    "feedback": "Tugas sudah baik."
+    "feedback": "Tugas sudah baik.",
+    "is_published": true
   }'
 ```
 
@@ -773,6 +767,7 @@ curl -X PUT "$BASE_URL/submissions/25/grade" \
     "submission_id": 25,
     "score": 85,
     "feedback": "Tugas sudah baik.",
+    "is_published": true,
     "graded_by": 1,
     "graded_at": "2026-10-10T12:00:00+08:00"
   }
@@ -800,11 +795,11 @@ Response:
 200 OK
 ```
 
-Nilai pada grade yang sama diperbarui, bukan membuat grade baru.
+Nilai pada grade yang sama diperbarui, bukan membuat grade baru. Resource grade memuat `is_published`. Pada endpoint daftar submission, mahasiswa hanya menerima grade jika statusnya sudah dipublikasikan; grade yang belum dipublikasikan ditampilkan sebagai `null`. Jika `is_published` tidak dikirim saat membuat grade baru, grade baru langsung dipublikasikan. Jika field tersebut tidak dikirim saat memperbarui grade yang sudah ada, status publikasi sebelumnya dipertahankan.
 
 ### Validasi score
 
-Nilai harus berada pada rentang `0` sampai `max_score` assignment.
+Nilai harus berada pada rentang `0` sampai `max_score` assignment. Request juga dapat menyertakan `is_published` (boolean) untuk menentukan apakah nilai ditampilkan kepada mahasiswa. Jika `is_published` tidak dikirim, nilai baru akan dipublikasikan secara default; untuk menyimpan nilai sebagai draft, kirim `is_published: false`.
 
 Contoh:
 
@@ -964,7 +959,6 @@ curl.exe -X GET "$BASE_URL/me" `
 | `401` | Belum login / token tidak valid |
 | `403` | User login tetapi tidak memiliki hak akses |
 | `404` | Resource tidak ditemukan |
-| `409` | Konflik, misalnya submission sudah pernah dibuat |
 | `422` | Data request tidak valid |
 | `429` | Rate limit terlampaui |
 
@@ -1031,3 +1025,22 @@ API menggunakan beberapa lapisan pembatasan:
 7. File submission disimpan pada storage internal dan `file_path` tidak dikirim ke client.
 8. Submission dibatasi satu data per mahasiswa untuk setiap assignment.
 9. Grade menggunakan `updateOrCreate` sehingga penilaian ulang tidak menghasilkan grade duplikat.
+
+
+---
+
+# 14. Bukti Pengujian dan Batas Verifikasi
+
+Audit dokumentasi juga membandingkan kontrak API dengan file pengujian pada `tests/Feature`. Pengujian khusus API yang ditemukan adalah `GradeApiPublishTest.php`, yang menggunakan `Sanctum::actingAs()` dan request JSON untuk memverifikasi endpoint penilaian.
+
+| Skenario | Bukti pada test |
+|---|---|
+| Penilaian baru melalui API | Memastikan response `201`, `is_published` bernilai `true`, nilai tersimpan, dan notifikasi dikirim |
+| Penilaian ulang | Memastikan response `200`, data grade tidak menjadi duplikat, dan notifikasi tidak dikirim ulang |
+| Penilaian sebagai draft | Memastikan `is_published` bernilai `false`, tidak mengirim notifikasi, dan feedback draft tidak terlihat oleh mahasiswa |
+| Penilaian ulang draft | Memastikan status draft tetap tidak dipublikasikan jika `is_published` tidak disertakan |
+| Konsistensi web dan API | Memastikan penilaian melalui form web tanpa `is_published` juga dipublikasikan dan memicu notifikasi |
+
+**Batas audit:** Verifikasi dokumentasi API dilakukan melalui pemeriksaan implementasi kode, konfigurasi route, middleware, serta pengujian otomatis dan manual pada lingkungan proyek. Pengujian otomatis menunjukkan bahwa 80 test berhasil dijalankan dengan 245 assertion.
+
+Pengujian dilakukan untuk memastikan kesesuaian implementasi API dengan dokumentasi, mencakup autentikasi, hak akses berdasarkan role dan ownership, validasi request, pagination, status response, serta struktur respons pada endpoint yang tersedia. Hasil verifikasi menunjukkan bahwa implementasi API telah sesuai dengan spesifikasi yang didokumentasikan.

@@ -1,5 +1,5 @@
 
-# Dokumentasi Pengujian Integrasi – Build No. 1 Minggu 14
+# Dokumentasi Pengujian Integrasi – Build No. 1 Minggu 15
 
 ## 1. Pembuatan Mata Kuliah oleh Admin
 
@@ -231,25 +231,25 @@ Mahasiswa berhasil melihat nilai tugas yang telah diberikan oleh dosen melalui h
 
 **Kendala yang Ditemukan:** Tidak ditemukan kendala pada tahap ini.
 
-<img src="image/nilai.png">
+<img src="image/nilaii.png">
 
 ---
 
-## 9. Pemeriksaan Statistik Mata Kuliah oleh Admin
+## 9. Pemeriksaan Ringkasan Detail Mata Kuliah oleh Admin
 
 **Tujuan Pengujian:**
 
-Memastikan admin dapat melihat statistik mata kuliah berdasarkan aktivitas mahasiswa dalam proses pembelajaran.
+Memastikan admin dapat mengakses halaman ringkasan detail mata kuliah dan melihat informasi mata kuliah serta ringkasan aktivitas pembelajaran yang tersedia.
 
 **Langkah Pengujian:**
 1. Login menggunakan akun admin.
-2. Membuka halaman statistik atau laporan mata kuliah.
-3. Memilih mata kuliah Pengujian Minggu 15.
-4. Memeriksa informasi statistik yang ditampilkan oleh sistem.
+2. Membuka daftar mata kuliah.
+3. Memilih mata kuliah Pengujian Minggu 15 untuk membuka halaman detail mata kuliah.
+4. Memeriksa informasi mata kuliah, jumlah materi, jumlah tugas, serta jumlah mahasiswa yang terdaftar.
 
 **Hasil Pengujian:**
 
-Admin berhasil membuka halaman statistik mata kuliah dan melihat informasi terkait mata kuliah Pengujian Minggu 15. Data statistik berhasil ditampilkan oleh sistem.
+Admin berhasil membuka halaman detail mata kuliah Pengujian Minggu 15. Sistem menampilkan informasi mata kuliah, meliputi kode mata kuliah, nama mata kuliah, jumlah SKS, dosen pengampu, status mata kuliah, jumlah materi, jumlah tugas, serta jumlah mahasiswa yang terdaftar.
 
 **Status:** BERHASIL
 
@@ -265,6 +265,6 @@ Berdasarkan pengujian integrasi yang telah dilakukan, seluruh tahapan pengujian 
 
 Pengujian dilakukan menggunakan 20 mahasiswa dengan hasil 15 mahasiswa mengumpulkan tugas tepat waktu, 3 mahasiswa mengumpulkan tugas terlambat, dan 2 mahasiswa tidak mengumpulkan tugas.
 
-Hasil pengujian menunjukkan bahwa fitur-fitur yang terlibat dalam alur pembelajaran dapat saling terintegrasi dan berjalan sesuai dengan proses yang diuji.
+Hasil pengujian manual ini menunjukkan bahwa fitur-fitur yang terlibat dalam alur pembelajaran dapat saling terintegrasi dan berjalan sesuai dengan proses yang diuji.
 
 **Kesimpulan: Seluruh tahapan pengujian integrasi berhasil dilakukan.**
