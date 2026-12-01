@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Events\MateriDiunggah;
 use App\Support\AdminDashboardCache;
 use App\Support\FileSize;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -28,6 +29,9 @@ class Material extends Model
         // Materi baru ditambahkan.
         static::created(function (Material $material) {
             AdminDashboardCache::forget();
+
+            // Beri tahu mahasiswa yang terdaftar (lihat KirimNotifikasiMateriBaru).
+            MateriDiunggah::dispatch($material);
         });
 
         // Materi dihapus.
