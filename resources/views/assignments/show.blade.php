@@ -166,6 +166,10 @@
                             </li>
                         @endforeach
                     </ul>
+                    @include('assignments._revision_compare_form', [
+                        'submission' => $mySubmission,
+                        'revisions'  => $mySubmission->revisions,
+                    ])
                 @endif
 
                 @if ($myGrade && $myGrade->is_published)
