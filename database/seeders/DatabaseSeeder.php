@@ -15,6 +15,18 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // Seeder ini membuat data ACAK baru di setiap jalan. docker/start.sh memanggilnya
+        // pada setiap container start (setiap deploy), jadi tanpa pemeriksaan ini mahasiswa,
+        // mata kuliah, tugas, pengumpulan, dan notifikasi dosen menumpuk tiap kali deploy.
+        // Database yang sudah berisi akun demo dianggap sudah di-seed: lewati.
+        // (migrate:fresh --seed tetap bekerja karena database-nya kosong.)
+        if (User::withTrashed()->where('email', 'admin@kampuslms.test')->exists()) {
+            $this->command?->warn('Database sudah pernah di-seed, dilewati agar data tidak menumpuk. '
+                . 'Untuk mengulang dari nol: php artisan migrate:fresh --seed');
+
+            return;
+        }
+
         // Kata sandi demo: default "password" untuk lokal/CI.
         // WAJIB diganti di produksi lewat env DEMO_PASSWORD saat deployment.
         $demoPassword = config('demo.password');
