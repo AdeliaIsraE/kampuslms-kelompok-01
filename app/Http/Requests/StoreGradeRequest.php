@@ -20,8 +20,8 @@ class StoreGradeRequest extends FormRequest
         $max = $this->route('submission')->assignment->max_score;
 
         return [
-            'score'        => ['required', 'numeric', 'min:0', 'max:' . $max],
-            'feedback'     => ['nullable', 'string', 'max:2000'],
+            'score' => ['required', 'numeric', 'min:0', 'max:'.$max],
+            'feedback' => ['nullable', 'string', 'max:2000'],
             'is_published' => ['nullable', 'boolean'],
         ];
     }
@@ -29,11 +29,11 @@ class StoreGradeRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'score.required'      => 'Nilai wajib diisi.',
-            'score.numeric'       => 'Nilai harus berupa angka.',
-            'score.min'           => 'Nilai tidak boleh kurang dari 0.',
-            'score.max'           => 'Nilai tidak boleh melebihi nilai maksimal tugas (:max).',
-            'feedback.max'        => 'Feedback maksimal 2000 karakter.',
+            'score.required' => 'Nilai wajib diisi.',
+            'score.numeric' => 'Nilai harus berupa angka.',
+            'score.min' => 'Nilai tidak boleh kurang dari 0.',
+            'score.max' => 'Nilai tidak boleh melebihi nilai maksimal tugas (:max).',
+            'feedback.max' => 'Feedback maksimal 2000 karakter.',
             'is_published.boolean' => 'Status tampil nilai tidak valid.',
         ];
     }

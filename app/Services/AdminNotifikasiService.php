@@ -141,7 +141,7 @@ class AdminNotifikasiService
         $sumber = match ($jenis) {
             'materi' => Material::query(),
             'tugas' => Assignment::query()->where('status', 'published'),
-            default => throw new ModelNotFoundException(),
+            default => throw new ModelNotFoundException,
         };
 
         $sumber->whereKey($id)->firstOrFail();
@@ -299,8 +299,8 @@ class AdminNotifikasiService
                         ['Tugas Baru', 'tone'],
                     ],
                     'meta' => [
-                        'Tenggat ' . $tenggat->translatedFormat('j M Y, H:i'),
-                        'Nilai maks. ' . $r->max_score,
+                        'Tenggat '.$tenggat->translatedFormat('j M Y, H:i'),
+                        'Nilai maks. '.$r->max_score,
                         $r->allow_late ? 'Boleh terlambat' : 'Tidak menerima terlambat',
                     ],
                     'catatan' => null,

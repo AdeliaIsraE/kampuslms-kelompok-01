@@ -16,7 +16,5 @@ class NilaiDiberikan implements ShouldDispatchAfterCommit
 {
     use Dispatchable, SerializesModels;
 
-    public function __construct(public Grade $grade)
-    {
-    }
+    public function __construct(public Grade $grade) {}
 }

@@ -31,9 +31,9 @@ class StoreSubmissionRequest extends FormRequest
     {
         return [
             'file.required' => 'Berkas tugas wajib diunggah.',
-            'file.file'     => 'Berkas yang diunggah tidak valid.',
-            'file.mimes'    => 'Format berkas harus PDF, DOC, atau DOCX.',
-            'file.max'      => 'Ukuran berkas maksimal 10 MB.',
+            'file.file' => 'Berkas yang diunggah tidak valid.',
+            'file.mimes' => 'Format berkas harus PDF, DOC, atau DOCX.',
+            'file.max' => 'Ukuran berkas maksimal 10 MB.',
         ];
     }
 }

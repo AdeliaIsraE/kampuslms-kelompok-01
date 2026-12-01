@@ -26,9 +26,7 @@ class NilaiDiberikanNotification extends Notification implements ShouldQueue
 
     public bool $deleteWhenMissingModels = true;
 
-    public function __construct(public Assignment $assignment)
-    {
-    }
+    public function __construct(public Assignment $assignment) {}
 
     public function via(object $notifiable): array
     {

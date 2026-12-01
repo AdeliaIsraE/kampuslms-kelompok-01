@@ -27,7 +27,7 @@ class GradeSubmissionRequest extends FormRequest
             : 100;
 
         return [
-            'score' => ['required', 'numeric', 'min:0', 'max:' . $maxScore],
+            'score' => ['required', 'numeric', 'min:0', 'max:'.$maxScore],
             'feedback' => ['nullable', 'string', 'max:2000'],
             'is_published' => ['sometimes', 'boolean'],
         ];
@@ -37,11 +37,11 @@ class GradeSubmissionRequest extends FormRequest
     {
         return [
             'score.required' => 'Nilai wajib diisi.',
-            'score.numeric'  => 'Nilai harus berupa angka.',
-            'score.min'      => 'Nilai tidak boleh kurang dari 0.',
-            'score.max'      => 'Nilai tidak boleh melebihi nilai maksimum tugas.',
-            'feedback.string'=> 'Feedback harus berupa teks.',
-            'feedback.max'   => 'Feedback maksimal 2000 karakter.',
+            'score.numeric' => 'Nilai harus berupa angka.',
+            'score.min' => 'Nilai tidak boleh kurang dari 0.',
+            'score.max' => 'Nilai tidak boleh melebihi nilai maksimum tugas.',
+            'feedback.string' => 'Feedback harus berupa teks.',
+            'feedback.max' => 'Feedback maksimal 2000 karakter.',
             'is_published.boolean' => 'Status tampil nilai harus berupa true atau false.',
         ];
     }

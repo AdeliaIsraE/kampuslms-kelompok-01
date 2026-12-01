@@ -66,7 +66,7 @@ class JumlahNotifikasi
      * (tabel notifikasi_admin_dibaca). Dipakai feed, hitungan tab, dan lonceng
      * supaya ketiganya selalu sepakat.
      *
-     * @param  string  $jenis    'materi' | 'tugas' | 'pengumpulan'
+     * @param  string  $jenis  'materi' | 'tugas' | 'pengumpulan'
      * @param  string  $kolomId  kolom id sumbernya, mis. 'materials.id'
      */
     public static function tanpaDitandai(Builder $query, int $adminId, string $jenis, string $kolomId): Builder
@@ -132,9 +132,9 @@ class JumlahNotifikasi
         $hariIni = now()->startOfDay();
 
         return [
-            'aktivitas_materi'      => Material::where('created_at', '>=', $hariIni)->selectRaw('count(*)'),
-            'aktivitas_tugas'       => Assignment::where('status', 'published')
-                                        ->where('created_at', '>=', $hariIni)->selectRaw('count(*)'),
+            'aktivitas_materi' => Material::where('created_at', '>=', $hariIni)->selectRaw('count(*)'),
+            'aktivitas_tugas' => Assignment::where('status', 'published')
+                ->where('created_at', '>=', $hariIni)->selectRaw('count(*)'),
         ];
     }
 

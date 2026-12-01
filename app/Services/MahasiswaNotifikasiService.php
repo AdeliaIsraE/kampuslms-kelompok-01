@@ -7,6 +7,7 @@ use App\Models\Course;
 use App\Models\Submission;
 use App\Models\User;
 use App\Support\FormatNotifikasi;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -94,7 +95,7 @@ class MahasiswaNotifikasiService
     /**
      * Hanya notifikasi milik mahasiswa ini yang bisa ditandai.
      *
-     * @throws \Illuminate\Database\Eloquent\ModelNotFoundException bila milik orang lain atau tidak ada (jadi 404)
+     * @throws ModelNotFoundException bila milik orang lain atau tidak ada (jadi 404)
      */
     public function tandaiDibaca(User $user, string $id): void
     {
@@ -183,7 +184,7 @@ class MahasiswaNotifikasiService
             'course_code' => $info?->course_code,
             'course_name' => $info?->course_name,
             'batas' => $info && $info->due_at
-                ? 'Batas ' . Carbon::parse($info->due_at)->locale('id')->translatedFormat('j M Y, H:i')
+                ? 'Batas '.Carbon::parse($info->due_at)->locale('id')->translatedFormat('j M Y, H:i')
                 : null,
             'at' => $at,
             'lengkap' => $lokal->translatedFormat('j F Y, H:i'),

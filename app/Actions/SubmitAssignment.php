@@ -38,12 +38,12 @@ class SubmitAssignment
         $newPath = $file->store("submissions/{$assignment->id}", self::DISK);
 
         $attributes = [
-            'file_path'     => $newPath,
+            'file_path' => $newPath,
             'original_name' => $file->getClientOriginalName(),
-            'file_size'     => $file->getSize(),
-            'note'          => $note,
-            'submitted_at'  => $submittedAt,
-            'is_late'       => $assignment->isLateAt($submittedAt),
+            'file_size' => $file->getSize(),
+            'note' => $note,
+            'submitted_at' => $submittedAt,
+            'is_late' => $assignment->isLateAt($submittedAt),
         ];
 
         try {
@@ -95,12 +95,12 @@ class SubmitAssignment
 
         $submission->revisions()->create([
             'version_number' => 1,
-            'file_path'      => $submission->file_path,
-            'original_name'  => $submission->original_name,
-            'file_size'      => $submission->file_size,
-            'note'           => $submission->note,
-            'submitted_at'   => $submission->submitted_at,
-            'is_late'        => $submission->is_late,
+            'file_path' => $submission->file_path,
+            'original_name' => $submission->original_name,
+            'file_size' => $submission->file_size,
+            'note' => $submission->note,
+            'submitted_at' => $submission->submitted_at,
+            'is_late' => $submission->is_late,
         ]);
     }
 }

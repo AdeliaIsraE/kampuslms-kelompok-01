@@ -12,6 +12,7 @@ class SubmissionRevision extends Model
     use HasFactory;
 
     public $timestamps = false; // hanya created_at, tanpa updated_at (immutable)
+
     const UPDATED_AT = null;
 
     protected $fillable = [

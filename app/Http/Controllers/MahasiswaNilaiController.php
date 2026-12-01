@@ -46,7 +46,7 @@ class MahasiswaNilaiController extends Controller
     {
         $data = $request->validate([
             'q' => ['nullable', 'string', 'max:100'],
-            'status' => ['nullable', 'in:' . implode(',', array_keys(self::STATUS))],
+            'status' => ['nullable', 'in:'.implode(',', array_keys(self::STATUS))],
         ]);
 
         $q = trim($data['q'] ?? '');

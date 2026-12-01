@@ -11,26 +11,26 @@ abstract class Controller
      * Akan dipindah ke CoursePolicy@view di minggu 7.
      */
     protected function canViewCourse(Course $course): bool
-{
-    $user = auth()->user();
+    {
+        $user = auth()->user();
 
-    if (! $user) {
-        return false;
+        if (! $user) {
+            return false;
+        }
+
+        return match ($user->role) {
+            // ... tetap sama
+        };
     }
 
-    return match ($user->role) {
-        // ... tetap sama
-    };
-}
+    protected function canManageCourse(Course $course): bool
+    {
+        $user = auth()->user();
 
-protected function canManageCourse(Course $course): bool
-{
-    $user = auth()->user();
+        if (! $user) {
+            return false;
+        }
 
-    if (! $user) {
-        return false;
+        return $user->role === 'admin' || $course->lecturer_id === $user->id;
     }
-
-    return $user->role === 'admin' || $course->lecturer_id === $user->id;
-}
 }

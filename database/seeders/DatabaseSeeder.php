@@ -22,7 +22,7 @@ class DatabaseSeeder extends Seeder
         // (migrate:fresh --seed tetap bekerja karena database-nya kosong.)
         if (User::withTrashed()->where('email', 'admin@kampuslms.test')->exists()) {
             $this->command?->warn('Database sudah pernah di-seed, dilewati agar data tidak menumpuk. '
-                . 'Untuk mengulang dari nol: php artisan migrate:fresh --seed');
+                .'Untuk mengulang dari nol: php artisan migrate:fresh --seed');
 
             return;
         }
@@ -30,7 +30,7 @@ class DatabaseSeeder extends Seeder
         // Kata sandi demo: default "password" untuk lokal/CI.
         // WAJIB diganti di produksi lewat env DEMO_PASSWORD saat deployment.
         $demoPassword = config('demo.password');
-        
+
         // Izinkan mass assignment (role, nim_nip) selama seeding saja.
         User::unguard();
 
@@ -38,9 +38,9 @@ class DatabaseSeeder extends Seeder
         $admin = User::updateOrCreate(
             ['email' => 'admin@kampuslms.test'],
             [
-                'name'     => 'Admin KampusLMS',
-                'nim_nip'  => '198001012005011001',
-                'role'     => 'admin',
+                'name' => 'Admin KampusLMS',
+                'nim_nip' => '198001012005011001',
+                'role' => 'admin',
                 'password' => $demoPassword,
             ]
         );
@@ -49,9 +49,9 @@ class DatabaseSeeder extends Seeder
         $dosenDemo = User::updateOrCreate(
             ['email' => 'dosen@kampuslms.test'],
             [
-                'name'     => 'Dosen Demo',
-                'nim_nip'  => '198505052010011002',
-                'role'     => 'dosen',
+                'name' => 'Dosen Demo',
+                'nim_nip' => '198505052010011002',
+                'role' => 'dosen',
                 'password' => $demoPassword,
             ]
         );
@@ -63,9 +63,9 @@ class DatabaseSeeder extends Seeder
         $mahasiswaDemo = User::updateOrCreate(
             ['email' => 'mahasiswa@kampuslms.test'],
             [
-                'name'     => 'Mahasiswa Demo',
-                'nim_nip'  => '10241999',
-                'role'     => 'mahasiswa',
+                'name' => 'Mahasiswa Demo',
+                'nim_nip' => '10241999',
+                'role' => 'mahasiswa',
                 'password' => $demoPassword,
             ]
         );
@@ -94,15 +94,15 @@ class DatabaseSeeder extends Seeder
         foreach ($courses as $course) {
             $assignments = collect([
                 Assignment::factory()->past()->create([
-                    'course_id'  => $course->id,
+                    'course_id' => $course->id,
                     'created_by' => $course->lecturer_id,
                 ]),
                 Assignment::factory()->create([
-                    'course_id'  => $course->id,
+                    'course_id' => $course->id,
                     'created_by' => $course->lecturer_id,
                 ]),
                 Assignment::factory()->draft()->create([
-                    'course_id'  => $course->id,
+                    'course_id' => $course->id,
                     'created_by' => $course->lecturer_id,
                 ]),
             ]);
@@ -136,9 +136,9 @@ class DatabaseSeeder extends Seeder
 
                     $submission = Submission::factory()->create([
                         'assignment_id' => $assignment->id,
-                        'user_id'       => $student->id,
-                        'submitted_at'  => $submittedAt,
-                        'is_late'       => $isLate,
+                        'user_id' => $student->id,
+                        'submitted_at' => $submittedAt,
+                        'is_late' => $isLate,
                     ]);
 
                     // Riwayat revisi: tiap pengumpulan punya minimal v1. Akun mahasiswa
@@ -154,7 +154,7 @@ class DatabaseSeeder extends Seeder
                     if (fake()->boolean(60)) {
                         Grade::factory()->create([
                             'submission_id' => $submission->id,
-                            'graded_by'     => $assignment->created_by,
+                            'graded_by' => $assignment->created_by,
                         ]);
                     }
                 }
@@ -183,8 +183,8 @@ class DatabaseSeeder extends Seeder
                 ->version($versi)
                 ->create([
                     'submission_id' => $submission->id,
-                    'submitted_at'  => $waktu,
-                    'is_late'       => $assignment->isLateAt($waktu),
+                    'submitted_at' => $waktu,
+                    'is_late' => $assignment->isLateAt($waktu),
                 ]);
         }
 

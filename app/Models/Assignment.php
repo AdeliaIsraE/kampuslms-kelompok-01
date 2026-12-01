@@ -36,8 +36,8 @@ class Assignment extends Model
     ];
 
     protected $attributes = [
-        'status'     => 'draft',
-        'max_score'  => 100,
+        'status' => 'draft',
+        'max_score' => 100,
         'allow_late' => true,
     ];
 
@@ -82,9 +82,9 @@ class Assignment extends Model
     protected function casts(): array
     {
         return [
-            'due_at'     => 'datetime',
+            'due_at' => 'datetime',
             'allow_late' => 'boolean',
-            'max_score'  => 'integer',
+            'max_score' => 'integer',
         ];
     }
 

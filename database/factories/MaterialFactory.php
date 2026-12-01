@@ -27,12 +27,12 @@ class MaterialFactory extends Factory
             // uploaded_by wajib (NOT NULL): default-nya dosen pengampu MK materi ini.
             // Urutan kunci penting: harus setelah 'course_id'.
             'uploaded_by' => fn (array $attrs) => Course::findOrFail($attrs['course_id'])->lecturer_id,
-            'title' => 'Materi ' . fake('id_ID')->words(3, true),
+            'title' => 'Materi '.fake('id_ID')->words(3, true),
             'description' => fake('id_ID')->sentence(10),
             'type' => 'file',
             // Pola path sama dengan MaterialController: materials/{course_id}/{nama-acak}
-            'file_path' => fn (array $attrs) => "materials/{$attrs['course_id']}/" . fake()->uuid() . '.pdf',
-            'original_name' => 'materi_' . fake()->word() . '.pdf',
+            'file_path' => fn (array $attrs) => "materials/{$attrs['course_id']}/".fake()->uuid().'.pdf',
+            'original_name' => 'materi_'.fake()->word().'.pdf',
             'file_size' => fake()->numberBetween(50_000, 5_000_000),
             'mime_type' => 'application/pdf',
             'external_url' => null,
@@ -53,7 +53,7 @@ class MaterialFactory extends Factory
             'original_name' => null,
             'file_size' => null,
             'mime_type' => null,
-            'external_url' => 'https://' . fake()->domainName() . '/materi',
+            'external_url' => 'https://'.fake()->domainName().'/materi',
         ]);
     }
 
