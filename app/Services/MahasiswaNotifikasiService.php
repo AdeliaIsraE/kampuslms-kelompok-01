@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Assignment;
 use App\Models\Course;
+use App\Models\Material;
 use App\Models\Submission;
 use App\Models\User;
 use App\Support\FormatNotifikasi;
@@ -25,6 +26,7 @@ use Illuminate\Support\Facades\DB;
  * nomor 8 (hanya ID dan judul, tanpa nilai atau feedback):
  *
  *   ['jenis' => 'tugas_baru' | 'nilai', 'assignment_id' => int, 'judul' => string]
+ *   ['jenis' => 'materi_baru', 'material_id' => int, 'judul' => string]
  *
  * Kepemilikan: semua query berangkat dari $user->notifications(), jadi
  * notifikasi milik mahasiswa lain tidak pernah terbaca atau bisa ditandai (404).
@@ -37,6 +39,7 @@ class MahasiswaNotifikasiService
         'semua' => 'Semua',
         'belum' => 'Belum Dibaca',
         'tugas' => 'Tugas Baru',
+        'materi' => 'Materi Baru',
         'nilai' => 'Nilai',
     ];
 
@@ -78,11 +81,12 @@ class MahasiswaNotifikasiService
             ->get();
 
         $tugas = $this->infoTugas($notifikasi);
+        $materi = $this->infoMateri($notifikasi);
 
         return [
             'tabs' => $tabs,
             'total' => $tabs[$tab]['jumlah'],
-            'items' => $notifikasi->map(fn ($n) => $this->bentukItem($n, $tugas)),
+            'items' => $notifikasi->map(fn ($n) => $this->bentukItem($n, $tugas, $materi)),
         ];
     }
 
@@ -132,6 +136,7 @@ class MahasiswaNotifikasiService
         return match ($tab) {
             'belum' => $relasi->whereNull('read_at'),
             'tugas' => $relasi->where('data->jenis', 'tugas_baru'),
+            'materi' => $relasi->where('data->jenis', 'materi_baru'),
             'nilai' => $relasi->where('data->jenis', 'nilai'),
             default => $relasi,
         };
@@ -163,26 +168,58 @@ class MahasiswaNotifikasiService
             ->keyBy('id');
     }
 
+    /** Info materi + mata kuliah untuk notifikasi di halaman ini (satu query, dikunci per id materi). */
+    private function infoMateri(Collection $notifikasi): Collection
+    {
+        $ids = $notifikasi
+            ->map(fn ($n) => (int) (((array) $n->data)['material_id'] ?? 0))
+            ->filter()
+            ->unique()
+            ->values();
+
+        if ($ids->isEmpty()) {
+            return collect();
+        }
+
+        return Material::query()
+            ->join('courses', 'courses.id', '=', 'materials.course_id')
+            ->whereIn('materials.id', $ids)
+            ->get([
+                'materials.id',
+                'courses.id as course_id',
+                'courses.code as course_code',
+                'courses.name as course_name',
+            ])
+            ->keyBy('id');
+    }
+
     /** Satu notifikasi -> bentuk seragam untuk view. */
-    private function bentukItem($n, Collection $tugas): array
+    private function bentukItem($n, Collection $tugas, Collection $materi): array
     {
         $data = (array) $n->data;
         $jenis = $data['jenis'] ?? 'lain';
         $info = $tugas->get((int) ($data['assignment_id'] ?? 0));
+        $infoMateri = $materi->get((int) ($data['material_id'] ?? 0));
         $at = Carbon::parse($n->created_at);
         $lokal = $at->copy()->locale('id');
 
         return [
             'id' => $n->id,
             'jenis' => $jenis,
-            'nada' => $jenis === 'nilai' ? 'pengumpulan' : 'tugas',
+            'nada' => match ($jenis) {
+                'nilai' => 'pengumpulan',
+                'materi_baru' => 'materi',
+                default => 'tugas',
+            },
             'dibaca' => $n->read_at !== null,
             'judul' => (string) ($data['judul'] ?? 'Tanpa judul'),
             // null bila tugasnya sudah dihapus
             'assignment_id' => $info?->id,
-            'course_id' => $info?->course_id,
-            'course_code' => $info?->course_code,
-            'course_name' => $info?->course_name,
+            // null bila materinya sudah dihapus
+            'material_id' => $infoMateri?->id,
+            'course_id' => $info?->course_id ?? $infoMateri?->course_id,
+            'course_code' => $info?->course_code ?? $infoMateri?->course_code,
+            'course_name' => $info?->course_name ?? $infoMateri?->course_name,
             'batas' => $info && $info->due_at
                 ? 'Batas ' . FormatTanggal::panjang($info->due_at)
                 : null,

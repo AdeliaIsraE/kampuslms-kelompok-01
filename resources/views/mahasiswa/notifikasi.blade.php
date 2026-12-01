@@ -38,7 +38,7 @@
                 </div>
             </div>
             <p class="dash-hero__sub">
-                Pantau tugas baru dari dosen dan nilai yang sudah diberikan di mata kuliah yang kamu ikuti.
+                Pantau materi dan tugas baru dari dosen serta nilai yang sudah diberikan di mata kuliah yang kamu ikuti.
             </p>
             <span class="dash-hero__status">
                 <i></i>{{ $ringkasan['belum'] }} notifikasi belum dibaca
@@ -169,6 +169,10 @@
                                             @if ($item['jenis'] === 'nilai')
                                                 <circle cx="12" cy="12" r="9"></circle>
                                                 <path d="M8 12.5l3 3 5-6"></path>
+                                            @elseif ($item['jenis'] === 'materi_baru')
+                                                <path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"></path>
+                                                <path d="M4 21V5"></path>
+                                                <path d="M9 8h6"></path>
                                             @elseif ($item['jenis'] === 'tugas_baru')
                                                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                                                 <path d="M14 2v6h6"></path>
@@ -189,6 +193,8 @@
                                                         Nilai tersedia
                                                     @elseif ($item['jenis'] === 'tugas_baru')
                                                         Tugas baru
+                                                    @elseif ($item['jenis'] === 'materi_baru')
+                                                        Materi baru
                                                     @else
                                                         Notifikasi
                                                     @endif
@@ -197,7 +203,7 @@
                                                     <span class="notif-chip notif-chip--warn">Baru</span>
                                                 @endunless
                                                 <span class="notif-chip notif-chip--tone">
-                                                    {{ $item['jenis'] === 'nilai' ? 'Penilaian' : ($item['jenis'] === 'tugas_baru' ? 'Tugas' : 'Info') }}
+                                                    {{ match ($item['jenis']) { 'nilai' => 'Penilaian', 'tugas_baru' => 'Tugas', 'materi_baru' => 'Materi', default => 'Info' } }}
                                                 </span>
                                             </div>
                                             <time class="notif-item__time" datetime="{{ $item['at']->toIso8601String() }}" title="{{ $item['lengkap'] }}">
@@ -210,6 +216,8 @@
                                                 Dosen sudah memberi nilai untuk tugas
                                             @elseif ($item['jenis'] === 'tugas_baru')
                                                 Tugas baru dipublikasikan:
+                                            @elseif ($item['jenis'] === 'materi_baru')
+                                                Dosen mengunggah materi baru:
                                             @endif
                                             <strong>"{{ $item['judul'] }}"</strong>
                                             @if ($item['course_id'])
@@ -233,7 +241,15 @@
                                         @endif
 
                                         <div class="notif-item__actions">
-                                            @if ($item['assignment_id'])
+                                            @if ($item['jenis'] === 'materi_baru')
+                                                @if ($item['material_id'])
+                                                    <a class="notif-btn notif-btn--primary" href="{{ route('mahasiswa.materi.show', $item['material_id']) }}">
+                                                        Lihat Materi
+                                                    </a>
+                                                @else
+                                                    <span class="notif-meta">Materi ini sudah tidak tersedia.</span>
+                                                @endif
+                                            @elseif ($item['assignment_id'])
                                                 <a class="notif-btn notif-btn--primary" href="{{ route('mahasiswa.tugas.show', $item['assignment_id']) }}">
                                                     {{ $item['jenis'] === 'nilai' ? 'Lihat Nilai' : 'Lihat Tugas' }}
                                                 </a>
@@ -257,7 +273,7 @@
                     <div class="notif-empty">
                         <p>
                             @if ($ringkasan['total'] === 0)
-                                Belum ada notifikasi. Notifikasi muncul saat dosen menerbitkan tugas baru atau memberi nilai.
+                                Belum ada notifikasi. Notifikasi muncul saat dosen mengunggah materi, menerbitkan tugas baru, atau memberi nilai.
                             @elseif ($filterAktif)
                                 Tidak ada notifikasi pada periode ini.
                             @else
