@@ -6,6 +6,7 @@ use App\Models\Assignment;
 use App\Models\Material;
 use App\Models\User;
 use App\Support\FormatNotifikasi;
+use App\Support\FormatTanggal;
 use App\Support\JumlahNotifikasi;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -282,7 +283,6 @@ class AdminNotifikasiService
             ->get()
             ->map(function ($r) {
                 $at = Carbon::parse($r->created_at);
-                $tenggat = Carbon::parse($r->due_at)->locale('id');
 
                 return $this->bentuk($at, [
                     'jenis' => 'tugas',
@@ -301,6 +301,8 @@ class AdminNotifikasiService
                     'meta' => [
                         'Tenggat '.$tenggat->translatedFormat('j M Y, H:i'),
                         'Nilai maks. '.$r->max_score,
+                        'Batas waktu ' . FormatTanggal::panjang($r->due_at),
+                        'Nilai maks. ' . $r->max_score,
                         $r->allow_late ? 'Boleh terlambat' : 'Tidak menerima terlambat',
                     ],
                     'catatan' => null,
@@ -317,7 +319,7 @@ class AdminNotifikasiService
         return $data + [
             'at' => $at,
             'jam' => $at->format('H:i'),
-            'lengkap' => $lokal->translatedFormat('j F Y, H:i'),
+            'lengkap' => FormatTanggal::panjang($at),
             'relatif' => $lokal->diffForHumans(),
         ];
     }
@@ -362,7 +364,7 @@ class AdminNotifikasiService
 
     /*
     |--------------------------------------------------------------------------
-    | Tugas terbit dengan batas waktu paling dekat
+    | Tugas diterbitkan dengan batas waktu paling dekat
     |--------------------------------------------------------------------------
     */
     public function tenggatTerdekat(): Collection

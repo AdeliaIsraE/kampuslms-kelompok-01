@@ -36,6 +36,9 @@ class StoreUserRequest extends FormRequest
             'role' => ['required', 'in:admin,dosen,mahasiswa'],
             // Dipakai sebagai nama pengguna saat login, jadi wajib untuk semua peran.
             'nim_nip' => ['required', 'string', 'max:30', 'unique:users,nim_nip'],
+            'role'     => ['required', 'in:admin,dosen,mahasiswa'],
+            // Dipakai sebagai nama pengguna saat masuk, jadi wajib untuk semua peran.
+            'nim_nip'  => ['required', 'string', 'max:30', 'unique:users,nim_nip'],
         ];
     }
 

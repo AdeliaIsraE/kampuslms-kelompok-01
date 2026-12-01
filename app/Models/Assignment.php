@@ -20,6 +20,17 @@ class Assignment extends Model
 
     public const STATUSES = ['draft', 'published'];
 
+    /** Nilai status di database tetap bahasa Inggris; ini hanya label tampilannya. */
+    public const LABEL_STATUS = [
+        'draft'     => 'Draf',
+        'published' => 'Diterbitkan',
+    ];
+
+    public function getStatusLabelAttribute(): string
+    {
+        return self::LABEL_STATUS[$this->status] ?? (string) $this->status;
+    }
+
     protected $fillable = [
         'course_id',
         'created_by',

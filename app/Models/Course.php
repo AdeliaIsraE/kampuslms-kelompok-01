@@ -15,6 +15,18 @@ class Course extends Model
 {
     use HasFactory;
 
+    /** Nilai status di database tetap bahasa Inggris; ini hanya label tampilannya. */
+    public const LABEL_STATUS = [
+        'draft'    => 'Draf',
+        'active'   => 'Aktif',
+        'archived' => 'Diarsipkan',
+    ];
+
+    public function getStatusLabelAttribute(): string
+    {
+        return self::LABEL_STATUS[$this->status] ?? (string) $this->status;
+    }
+
     protected $fillable = [
         'code',
         'name',

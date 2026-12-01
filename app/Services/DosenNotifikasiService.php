@@ -7,6 +7,7 @@ use App\Models\Course;
 use App\Models\Submission;
 use App\Models\User;
 use App\Support\FormatNotifikasi;
+use App\Support\FormatTanggal;
 use App\Support\JumlahNotifikasi;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -256,11 +257,13 @@ class DosenNotifikasiService
             'meta' => [
                 'Batas '.Carbon::parse($r->assignment_due)->locale('id')->translatedFormat('j M Y, H:i'),
                 'Pukul '.$at->format('H:i'),
+                'Batas waktu ' . FormatTanggal::panjang($r->assignment_due),
+                'Pukul ' . $at->format('H:i'),
             ],
             'catatan' => $r->note ? Str::limit($r->note, 160) : null,
             'lampiran' => ['nama' => $r->original_name, 'info' => FormatNotifikasi::ukuran((int) $r->file_size)],
             'at' => $at,
-            'lengkap' => $lokal->translatedFormat('j F Y, H:i'),
+            'lengkap' => FormatTanggal::panjang($at),
             'relatif' => $lokal->diffForHumans(),
         ];
     }
