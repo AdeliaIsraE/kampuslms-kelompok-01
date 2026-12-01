@@ -23,12 +23,12 @@ class DatabaseSeederTest extends TestCase
     private function hitung(): array
     {
         return [
-            'users'       => User::count(),
-            'courses'     => Course::count(),
+            'users' => User::count(),
+            'courses' => Course::count(),
             'assignments' => Assignment::count(),
             'submissions' => Submission::count(),
-            'revisions'   => SubmissionRevision::count(),
-            'grades'      => Grade::count(),
+            'revisions' => SubmissionRevision::count(),
+            'grades' => Grade::count(),
             'notifications' => DB::table('notifications')->count(),
         ];
     }

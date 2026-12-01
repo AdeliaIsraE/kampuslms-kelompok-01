@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureUserHasRole;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -17,13 +18,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-    $middleware->trustProxies(at: '*');
-    $middleware->alias([
-        'role' => \App\Http\Middleware\EnsureUserHasRole::class,
-    ]);
-})
+        $middleware->trustProxies(at: '*');
+        $middleware->alias([
+            'role' => EnsureUserHasRole::class,
+        ]);
+    })
     ->withExceptions(function (Exceptions $exceptions) {
-         // Semua error di /api/* selalu JSON, walau klien lupa header Accept.
+        // Semua error di /api/* selalu JSON, walau klien lupa header Accept.
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request, Throwable $e) => $request->is('api/*') || $request->expectsJson()
         );

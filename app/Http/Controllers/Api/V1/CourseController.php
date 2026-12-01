@@ -30,11 +30,9 @@ class CourseController extends Controller
             ->withCount(['materials', 'assignments'])
             ->when($request->filled('q'), fn ($query) =>
                 // orWhere WAJIB dibungkus closure agar tidak merusak filter lain
-                $query->where(fn ($q) =>
-                    $q->where('name', 'like', '%' . $request->q . '%')
-                      ->orWhere('code', 'like', '%' . $request->q . '%')))
-            ->when($request->filled('status'), fn ($query) =>
-                $query->where('status', $request->status))
+                $query->where(fn ($q) => $q->where('name', 'like', '%'.$request->q.'%')
+                    ->orWhere('code', 'like', '%'.$request->q.'%')))
+            ->when($request->filled('status'), fn ($query) => $query->where('status', $request->status))
             ->latest('id')
             ->paginate(min(max($request->integer('per_page', 15), 1), 100));
 

@@ -39,19 +39,19 @@ class DemoAccountSeeder extends Seeder
      */
     private const ACCOUNTS = [
         'admin@kampuslms.test' => [
-            'name'    => 'Admin KampusLMS',
+            'name' => 'Admin KampusLMS',
             'nim_nip' => '198001012005011001',
-            'role'    => 'admin',
+            'role' => 'admin',
         ],
         'dosen@kampuslms.test' => [
-            'name'    => 'Dosen Demo',
+            'name' => 'Dosen Demo',
             'nim_nip' => '198505052010011002',
-            'role'    => 'dosen',
+            'role' => 'dosen',
         ],
         'mahasiswa@kampuslms.test' => [
-            'name'    => 'Mahasiswa Demo',
+            'name' => 'Mahasiswa Demo',
             'nim_nip' => '10241999',
-            'role'    => 'mahasiswa',
+            'role' => 'mahasiswa',
         ],
     ];
 
@@ -72,7 +72,7 @@ class DemoAccountSeeder extends Seeder
                 }
 
                 $user->fill($data + [
-                    'password'          => $password, // di-hash otomatis oleh casts()
+                    'password' => $password, // di-hash otomatis oleh casts()
                     'email_verified_at' => $user->email_verified_at ?? now(),
                 ]);
                 $user->remember_token = Str::random(10);
@@ -99,13 +99,13 @@ class DemoAccountSeeder extends Seeder
         if ($password === '' || $password === self::DEFAULT_PASSWORD) {
             throw new RuntimeException(
                 'DEMO_PASSWORD belum diatur (masih kosong atau "password"). '
-                . 'Atur DEMO_PASSWORD di environment produksi sebelum menjalankan DemoAccountSeeder.'
+                .'Atur DEMO_PASSWORD di environment produksi sebelum menjalankan DemoAccountSeeder.'
             );
         }
 
         if (mb_strlen($password) < self::MIN_LENGTH_PRODUCTION) {
             throw new RuntimeException(
-                'DEMO_PASSWORD terlalu pendek untuk produksi (minimal ' . self::MIN_LENGTH_PRODUCTION . ' karakter).'
+                'DEMO_PASSWORD terlalu pendek untuk produksi (minimal '.self::MIN_LENGTH_PRODUCTION.' karakter).'
             );
         }
     }

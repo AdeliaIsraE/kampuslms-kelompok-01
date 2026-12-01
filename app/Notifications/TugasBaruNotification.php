@@ -27,9 +27,7 @@ class TugasBaruNotification extends Notification implements ShouldQueue
     /** Tugas dihapus sebelum worker jalan: buang job, jangan dianggap gagal. */
     public bool $deleteWhenMissingModels = true;
 
-    public function __construct(public Assignment $assignment)
-    {
-    }
+    public function __construct(public Assignment $assignment) {}
 
     public function via(object $notifiable): array
     {

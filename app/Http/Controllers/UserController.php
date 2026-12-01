@@ -17,13 +17,12 @@ class UserController extends Controller
             ->when($request->filled('q'), function ($query) use ($request) {
                 // Dikelompokkan dalam closure agar OR tidak merusak filter role.
                 $query->where(function ($sub) use ($request) {
-                    $sub->where('name', 'like', '%' . $request->q . '%')
-                        ->orWhere('email', 'like', '%' . $request->q . '%')
-                        ->orWhere('nim_nip', 'like', '%' . $request->q . '%');
+                    $sub->where('name', 'like', '%'.$request->q.'%')
+                        ->orWhere('email', 'like', '%'.$request->q.'%')
+                        ->orWhere('nim_nip', 'like', '%'.$request->q.'%');
                 });
             })
-            ->when($request->filled('role'), fn ($query) =>
-                $query->where('role', $request->role))
+            ->when($request->filled('role'), fn ($query) => $query->where('role', $request->role))
             ->latest()
             ->paginate(15)
             ->withQueryString();

@@ -12,7 +12,7 @@ class AdminDashboardCache
      */
     public static function key(): string
     {
-        return 'admin_dashboard_statistics_' . now()->toDateString();
+        return 'admin_dashboard_statistics_'.now()->toDateString();
     }
 
     /**
@@ -25,6 +25,7 @@ class AdminDashboardCache
 
         if (DB::transactionLevel() > 0) {
             DB::afterCommit($forgetCache);
+
             return;
         }
 

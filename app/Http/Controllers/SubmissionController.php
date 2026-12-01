@@ -122,9 +122,9 @@ class SubmissionController extends Controller
 
         if ($bisaDibandingkan) {
             $beda = [
-                'nama'    => $a->original_name !== $b->original_name,
-                'ukuran'  => (int) $a->file_size !== (int) $b->file_size,
-                'status'  => (bool) $a->is_late !== (bool) $b->is_late,
+                'nama' => $a->original_name !== $b->original_name,
+                'ukuran' => (int) $a->file_size !== (int) $b->file_size,
+                'status' => (bool) $a->is_late !== (bool) $b->is_late,
                 'catatan' => trim((string) $a->note) !== trim((string) $b->note),
             ];
 
@@ -132,23 +132,23 @@ class SubmissionController extends Controller
                 $delta = (int) $b->file_size - (int) $a->file_size;
                 $selisihUkuran = $delta === 0
                     ? 'sama besar'
-                    : ($delta > 0 ? '+' : '-') . FileSize::format(abs($delta));
+                    : ($delta > 0 ? '+' : '-').FileSize::format(abs($delta));
             }
 
             $selang = $this->formatSelang(abs($b->submitted_at->getTimestamp() - $a->submitted_at->getTimestamp()));
         }
 
         return view('assignments.revisions-compare', [
-            'submission'       => $submission,
-            'assignment'       => $submission->assignment,
-            'revisions'        => $revisions,
-            'a'                => $a,
-            'b'                => $b,
+            'submission' => $submission,
+            'assignment' => $submission->assignment,
+            'revisions' => $revisions,
+            'a' => $a,
+            'b' => $b,
             'bisaDibandingkan' => $bisaDibandingkan,
-            'beda'             => $beda,
-            'selisihUkuran'    => $selisihUkuran,
-            'selang'           => $selang,
-            'role'             => $request->user()->role,
+            'beda' => $beda,
+            'selisihUkuran' => $selisihUkuran,
+            'selang' => $selang,
+            'role' => $request->user()->role,
         ]);
     }
 

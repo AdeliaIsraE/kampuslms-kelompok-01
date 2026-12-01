@@ -27,11 +27,11 @@ class CourseEnrollmentController extends Controller
                 Rule::exists('users', 'id')->where('role', 'mahasiswa')->whereNull('deleted_at'),
             ],
         ], [
-            'student_ids.required'   => 'Pilih minimal satu mahasiswa.',
-            'student_ids.min'        => 'Pilih minimal satu mahasiswa.',
+            'student_ids.required' => 'Pilih minimal satu mahasiswa.',
+            'student_ids.min' => 'Pilih minimal satu mahasiswa.',
             'student_ids.max' => 'Maksimal 50 mahasiswa dapat dipilih sekaligus.',
-            'student_ids.*.exists'   => 'Ada mahasiswa yang dipilih tidak ditemukan di sistem.',
-            'student_ids.*.integer'  => 'Data mahasiswa tidak valid.',
+            'student_ids.*.exists' => 'Ada mahasiswa yang dipilih tidak ditemukan di sistem.',
+            'student_ids.*.integer' => 'Data mahasiswa tidak valid.',
             'student_ids.*.distinct' => 'Ada mahasiswa yang dipilih lebih dari sekali.',
         ]);
 
@@ -56,7 +56,7 @@ class CourseEnrollmentController extends Controller
         $added = $newIds->count();
 
         return redirect()
-            ->route($this->routePrefix($request) . '.show', $mata_kuliah)
+            ->route($this->routePrefix($request).'.show', $mata_kuliah)
             ->with('success', $added > 0
                 ? "{$added} mahasiswa berhasil ditambahkan ke mata kuliah."
                 : 'Mahasiswa yang dipilih sudah terdaftar pada mata kuliah ini.');
@@ -73,7 +73,7 @@ class CourseEnrollmentController extends Controller
         abort_unless($student->role === 'mahasiswa', 404);
 
         // detach() mengembalikan jumlah baris pivot yang terhapus.
-        $removed = $mata_kuliah->students()->detach($student->id);  
+        $removed = $mata_kuliah->students()->detach($student->id);
 
         if ($removed > 0) {
             // Hapus cache karena jumlah mahasiswa pada mata kuliah berubah.
@@ -81,7 +81,7 @@ class CourseEnrollmentController extends Controller
         }
 
         return redirect()
-            ->route($this->routePrefix($request) . '.show', $mata_kuliah)
+            ->route($this->routePrefix($request).'.show', $mata_kuliah)
             ->with(
                 $removed > 0 ? 'success' : 'error',
                 $removed > 0
@@ -95,6 +95,6 @@ class CourseEnrollmentController extends Controller
      */
     private function routePrefix(Request $request): string
     {
-        return $request->user()->role . '.mata-kuliah';
+        return $request->user()->role.'.mata-kuliah';
     }
 }

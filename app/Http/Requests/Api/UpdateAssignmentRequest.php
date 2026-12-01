@@ -29,13 +29,13 @@ class UpdateAssignmentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title'        => ['sometimes', 'required', 'string', 'max:255'],
+            'title' => ['sometimes', 'required', 'string', 'max:255'],
             'instructions' => ['sometimes', 'required', 'string'],
             // Saat update, batas waktu boleh yang sudah lewat.
-            'due_at'       => ['sometimes', 'required', 'date'],
-            'max_score'    => ['sometimes', 'required', 'integer', 'min:1', 'max:100'],
-            'allow_late'   => ['sometimes', 'boolean'],
-            'status'       => ['sometimes', Rule::in(Assignment::STATUSES)],
+            'due_at' => ['sometimes', 'required', 'date'],
+            'max_score' => ['sometimes', 'required', 'integer', 'min:1', 'max:100'],
+            'allow_late' => ['sometimes', 'boolean'],
+            'status' => ['sometimes', Rule::in(Assignment::STATUSES)],
         ];
     }
 }

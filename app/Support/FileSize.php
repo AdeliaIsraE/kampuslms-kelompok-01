@@ -31,8 +31,8 @@ class FileSize
         }
 
         $value = (float) $bytes;
-        $unit  = 0;
-        $last  = count(self::UNITS) - 1;
+        $unit = 0;
+        $last = count(self::UNITS) - 1;
 
         while ($value >= 1024 && $unit < $last) {
             $value /= 1024;
@@ -41,7 +41,7 @@ class FileSize
 
         // Byte utuh tidak punya desimal.
         if ($unit === 0) {
-            return number_format($value, 0, ',', '.') . ' B';
+            return number_format($value, 0, ',', '.').' B';
         }
 
         $number = number_format($value, $precision, ',', '.');
@@ -51,6 +51,6 @@ class FileSize
             $number = rtrim(rtrim($number, '0'), ',');
         }
 
-        return $number . ' ' . self::UNITS[$unit];
+        return $number.' '.self::UNITS[$unit];
     }
 }

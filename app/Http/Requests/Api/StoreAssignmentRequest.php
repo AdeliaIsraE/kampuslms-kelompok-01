@@ -26,13 +26,13 @@ class StoreAssignmentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'course_id'    => ['required', 'integer', 'exists:courses,id'],
-            'title'        => ['required', 'string', 'max:255'],
+            'course_id' => ['required', 'integer', 'exists:courses,id'],
+            'title' => ['required', 'string', 'max:255'],
             'instructions' => ['required', 'string'],
-            'due_at'       => ['required', 'date', 'after:now'],
-            'max_score'    => ['sometimes', 'integer', 'min:1', 'max:100'],
-            'allow_late'   => ['sometimes', 'boolean'],
-            'status'       => ['sometimes', Rule::in(Assignment::STATUSES)],
+            'due_at' => ['required', 'date', 'after:now'],
+            'max_score' => ['sometimes', 'integer', 'min:1', 'max:100'],
+            'allow_late' => ['sometimes', 'boolean'],
+            'status' => ['sometimes', Rule::in(Assignment::STATUSES)],
         ];
     }
 }

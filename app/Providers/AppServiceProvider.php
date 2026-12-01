@@ -48,7 +48,7 @@ class AppServiceProvider extends ServiceProvider
             $pesan = $tooMany('Terlalu banyak percobaan masuk. Coba lagi dalam satu menit.');
 
             return [
-                Limit::perMinute(5)->by($email . '|' . $request->ip())->response($pesan),
+                Limit::perMinute(5)->by($email.'|'.$request->ip())->response($pesan),
                 Limit::perMinute(20)->by($request->ip())->response($pesan),
             ];
         });
