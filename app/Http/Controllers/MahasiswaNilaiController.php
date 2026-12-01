@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use App\Support\FormatTanggal;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -138,14 +139,14 @@ class MahasiswaNilaiController extends Controller
             $rincian[] = [
                 'judul' => $t->title,
                 'kondisi' => $kondisi,
-                'batas' => $batas->locale('id')->translatedFormat('j M Y, H:i'),
+                'batas' => FormatTanggal::panjang($batas),
                 'terlambat' => (bool) $t->is_late,
                 'skor' => $punyaNilai ? $this->angka((float) $t->score) : null,
                 'max' => $max,
                 'persen' => $punyaNilai ? round(((float) $t->score / $max) * 100) : null,
                 'feedback' => $t->feedback,
                 'dinilaiPada' => $t->graded_at
-                    ? Carbon::parse($t->graded_at)->locale('id')->translatedFormat('j M Y')
+                    ? FormatTanggal::ringkas($t->graded_at)
                     : null,
             ];
         }

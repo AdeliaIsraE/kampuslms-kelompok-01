@@ -36,7 +36,7 @@ class JumlahNotifikasi
 
     /**
      * Batas "sudah dibaca" untuk admin: aktivitas dengan waktu <= batas ini
-     * sudah ditandai dibaca lewat "Tandai semua dibaca" dan tidak ditampilkan
+     * sudah ditandai dibaca lewat "Tandai Semua Dibaca" dan tidak ditampilkan
      * lagi. null berarti belum pernah ditandai, jadi semua aktivitas tampil.
      */
     public static function batasDibacaAdmin(User $admin): ?Carbon
@@ -45,7 +45,7 @@ class JumlahNotifikasi
     }
 
     /**
-     * Waktu yang disimpan saat admin menekan "Tandai semua dibaca": SEKARANG.
+     * Waktu yang disimpan saat admin menekan "Tandai Semua Dibaca": SEKARANG.
      *
      * Sengaja tidak memakai waktu aktivitas terbaru di database: bila batas
      * digeser ke timestamp yang lebih baru dari sekarang, aktivitas yang masuk
@@ -168,7 +168,7 @@ class JumlahNotifikasi
     }
 
     /**
-     * Waktu yang disimpan saat dosen menekan "Tandai semua dibaca": SEKARANG.
+     * Waktu yang disimpan saat dosen menekan "Tandai Semua Dibaca": SEKARANG.
      * Alasannya sama dengan batasTandaiSemuaAdmin(): jangan menggeser batas
      * ke waktu yang lebih baru dari sekarang, agar pengumpulan baru tetap
      * tampil. Parameter $dosen dipertahankan agar pemanggil tidak berubah.

@@ -39,10 +39,10 @@ class GradeSubmissionRequest extends FormRequest
             'score.required' => 'Nilai wajib diisi.',
             'score.numeric'  => 'Nilai harus berupa angka.',
             'score.min'      => 'Nilai tidak boleh kurang dari 0.',
-            'score.max'      => 'Nilai tidak boleh melebihi nilai maksimum tugas.',
-            'feedback.string'=> 'Feedback harus berupa teks.',
-            'feedback.max'   => 'Feedback maksimal 2000 karakter.',
-            'is_published.boolean' => 'Status tampil nilai harus berupa true atau false.',
+            'score.max'      => 'Nilai tidak boleh melebihi nilai maksimal tugas.',
+            'feedback.string'=> 'Masukan harus berupa teks.',
+            'feedback.max'   => 'Masukan maksimal 2000 karakter.',
+            'is_published.boolean' => 'Status tampil nilai harus berupa benar atau salah.',
         ];
     }
 }

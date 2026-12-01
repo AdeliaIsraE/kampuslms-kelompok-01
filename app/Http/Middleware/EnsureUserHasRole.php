@@ -11,7 +11,7 @@ class EnsureUserHasRole
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
         if (! $request->user()) {
-            abort(401, 'Anda harus login terlebih dahulu.');
+            abort(401, 'Anda harus masuk terlebih dahulu.');
         }
 
         abort_unless(in_array($request->user()->role, $roles), 403, 'Anda tidak berhak mengakses halaman ini.');

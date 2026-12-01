@@ -61,7 +61,7 @@ class UpdateCourseRequest extends FormRequest
             'lecturer_id.required' => 'Dosen pengampu wajib dipilih.',
             'lecturer_id.exists'   => 'Dosen yang dipilih tidak ditemukan di sistem.',
             'status.required'      => 'Status mata kuliah wajib dipilih.',
-            'status.in'            => 'Status harus salah satu dari: draft, active, atau archived.',
+            'status.in'            => 'Status harus salah satu dari: draf, aktif, atau diarsipkan.',
         ];
     }
 }

@@ -33,7 +33,7 @@ class StoreGradeRequest extends FormRequest
             'score.numeric'       => 'Nilai harus berupa angka.',
             'score.min'           => 'Nilai tidak boleh kurang dari 0.',
             'score.max'           => 'Nilai tidak boleh melebihi nilai maksimal tugas (:max).',
-            'feedback.max'        => 'Feedback maksimal 2000 karakter.',
+            'feedback.max'        => 'Masukan maksimal 2000 karakter.',
             'is_published.boolean' => 'Status tampil nilai tidak valid.',
         ];
     }
