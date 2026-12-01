@@ -6,6 +6,7 @@ use App\Models\Assignment;
 use App\Models\Course;
 use App\Models\Grade;
 use App\Models\Submission;
+use App\Models\SubmissionRevision;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
@@ -128,6 +129,15 @@ class DatabaseSeeder extends Seeder
                         'is_late'       => $isLate,
                     ]);
 
+                    // Riwayat revisi: tiap pengumpulan punya minimal v1. Akun mahasiswa
+                    // demo selalu 3 versi supaya fitur riwayat & perbandingan langsung
+                    // terlihat; yang lain acak (sekitar separuhnya lebih dari satu versi).
+                    $jumlahVersi = $student->is($mahasiswaDemo)
+                        ? 3
+                        : fake()->randomElement([1, 1, 1, 2, 2, 3]);
+
+                    $this->buatRiwayatRevisi($submission, $assignment, $jumlahVersi);
+
                     // ~60% submission sudah dinilai
                     if (fake()->boolean(60)) {
                         Grade::factory()->create([
@@ -140,5 +150,35 @@ class DatabaseSeeder extends Seeder
         }
 
         User::reguard();
+    }
+
+    /**
+     * Buat riwayat v1..vN untuk sebuah pengumpulan, meniru SubmitAssignment:
+     * versi TERBARU (vN) berisi data yang sama dengan baris submission-nya,
+     * versi sebelumnya lebih awal dengan berkas sendiri. Status terlambat versi
+     * lama dihitung dari waktunya terhadap tenggat tugas.
+     */
+    private function buatRiwayatRevisi(Submission $submission, Assignment $assignment, int $jumlahVersi): void
+    {
+        // Mundur dari versi terbaru: tiap versi sebelumnya lebih awal dari versi
+        // di atasnya, jadi urutan waktu selalu naik mengikuti nomor versi.
+        $waktu = Carbon::parse($submission->submitted_at);
+
+        for ($versi = $jumlahVersi - 1; $versi >= 1; $versi--) {
+            $waktu = $waktu->copy()->subHours(rand(2, 36));
+
+            SubmissionRevision::factory()
+                ->version($versi)
+                ->create([
+                    'submission_id' => $submission->id,
+                    'submitted_at'  => $waktu,
+                    'is_late'       => $assignment->isLateAt($waktu),
+                ]);
+        }
+
+        SubmissionRevision::factory()
+            ->fromSubmission($submission)
+            ->version($jumlahVersi)
+            ->create();
     }
 }
