@@ -18,9 +18,7 @@ use Illuminate\View\View;
  */
 class DosenNotifikasiController extends Controller
 {
-    public function __construct(private readonly DosenNotifikasiService $notifikasi)
-    {
-    }
+    public function __construct(private readonly DosenNotifikasiService $notifikasi) {}
 
     public function index(Request $request): View
     {

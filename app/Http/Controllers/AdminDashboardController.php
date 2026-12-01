@@ -41,10 +41,10 @@ class AdminDashboardController extends Controller
                 $baris = $query->first();
 
                 return [
-                    'totalDosen'       => (int) $baris->total_dosen,
-                    'totalMahasiswa'   => (int) $baris->total_mahasiswa,
-                    'totalMataKuliah'  => (int) $baris->total_mata_kuliah,
-                    'totalTugas'       => (int) $baris->total_tugas,
+                    'totalDosen' => (int) $baris->total_dosen,
+                    'totalMahasiswa' => (int) $baris->total_mahasiswa,
+                    'totalMataKuliah' => (int) $baris->total_mata_kuliah,
+                    'totalTugas' => (int) $baris->total_tugas,
                     'aktivitasHariIni' => JumlahNotifikasi::jumlahkan($baris),
                 ];
             }

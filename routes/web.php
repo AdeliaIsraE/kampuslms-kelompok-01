@@ -2,16 +2,16 @@
 
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminNotifikasiController;
-use App\Http\Controllers\DosenNotifikasiController;
 use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\CourseEnrollmentController;
+use App\Http\Controllers\DosenNotifikasiController;
 use App\Http\Controllers\GradeController;
-use App\Http\Controllers\MaterialController;
 use App\Http\Controllers\MahasiswaDashboardController;
 use App\Http\Controllers\MahasiswaNilaiController;
 use App\Http\Controllers\MahasiswaNotifikasiController;
+use App\Http\Controllers\MaterialController;
 use App\Http\Controllers\NotifikasiController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\SubmissionController;
@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     if (Auth::check()) {
-        return redirect()->route(Auth::user()->role . '.dashboard');
+        return redirect()->route(Auth::user()->role.'.dashboard');
     }
 
     return view('welcome');
@@ -65,7 +65,7 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
 
     Route::get('/dashboard', function () {
-        return redirect()->route(Auth::user()->role . '.dashboard');
+        return redirect()->route(Auth::user()->role.'.dashboard');
     })->name('dashboard');
 
     Route::get('/pengumpulan/{submission}/unduh', [SubmissionController::class, 'download'])
@@ -98,7 +98,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/notifikasi/belum-dibaca', [NotifikasiController::class, 'belumDibaca'])
         ->middleware('throttle:60,1')
         ->name('notifikasi.belum-dibaca');
-
 
     // =========================================================
     // ADMIN
@@ -167,7 +166,6 @@ Route::middleware('auth')->group(function () {
                     ->shallow();
             });
         });
-
 
     // =========================================================
     // DOSEN
@@ -239,7 +237,6 @@ Route::middleware('auth')->group(function () {
                     ->shallow();
             });
         });
-
 
     // =========================================================
     // MAHASISWA

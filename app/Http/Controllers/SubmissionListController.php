@@ -20,6 +20,7 @@ use Illuminate\Validation\Rule;
 class SubmissionListController extends Controller
 {
     private const STATUSES = ['semua', 'belum', 'sudah', 'terlambat'];
+
     private const PER_PAGE = 20;
 
     public function index(Request $request)
@@ -27,12 +28,12 @@ class SubmissionListController extends Controller
         $user = $request->user();
 
         $data = $request->validate([
-            'tugas'  => ['nullable', 'integer'],
+            'tugas' => ['nullable', 'integer'],
             'status' => ['nullable', Rule::in(self::STATUSES)],
-            'q'      => ['nullable', 'string', 'max:100'],
+            'q' => ['nullable', 'string', 'max:100'],
         ]);
         $status = $data['status'] ?? 'semua';
-        $q      = trim($data['q'] ?? '');
+        $q = trim($data['q'] ?? '');
 
         // Pilihan tugas: hanya tugas published milik MK yang diampu dosen ini.
         // Course::scopeVisibleTo => dosen hanya melihat MK dengan lecturer_id = dirinya.
@@ -46,8 +47,8 @@ class SubmissionListController extends Controller
             ->get();
 
         $selected = null;
-        $rows     = null;
-        $stats    = null;
+        $rows = null;
+        $stats = null;
 
         if (! empty($data['tugas'])) {
             // Tugas milik dosen lain tidak ada di $assignments => 404, bukan 403,
@@ -59,16 +60,16 @@ class SubmissionListController extends Controller
             Gate::authorize('viewSubmissions', $selected);
 
             $stats = $this->stats($selected);
-            $rows  = $this->rows($selected, $status, $q);
+            $rows = $this->rows($selected, $status, $q);
         }
 
         return view('dosen.pengumpulan.index', [
             'assignments' => $assignments,
-            'selected'    => $selected,
-            'rows'        => $rows,
-            'stats'       => $stats,
-            'status'      => $status,
-            'q'           => $q,
+            'selected' => $selected,
+            'rows' => $rows,
+            'stats' => $stats,
+            'status' => $status,
+            'q' => $q,
         ]);
     }
 
@@ -81,20 +82,20 @@ class SubmissionListController extends Controller
         $row = DB::table('course_user as cu')
             ->leftJoin('submissions as s', function ($join) use ($assignment) {
                 $join->on('s.user_id', '=', 'cu.user_id')
-                     ->where('s.assignment_id', '=', $assignment->id);
+                    ->where('s.assignment_id', '=', $assignment->id);
             })
             ->where('cu.course_id', $assignment->course_id)
             ->selectRaw('COUNT(*) as total, COUNT(s.id) as submitted, COALESCE(SUM(s.is_late), 0) as late')
             ->first();
 
-        $total     = (int) $row->total;
+        $total = (int) $row->total;
         $submitted = (int) $row->submitted;
 
         return [
-            'total'     => $total,
+            'total' => $total,
             'submitted' => $submitted,
-            'belum'     => $total - $submitted,
-            'late'      => (int) $row->late,
+            'belum' => $total - $submitted,
+            'late' => (int) $row->late,
         ];
     }
 
@@ -121,7 +122,7 @@ class SubmissionListController extends Controller
             // Pencarian nama / NIM. Dibungkus satu closure supaya OR tidak merusak
             // batasan course_user pada relasi. Karakter % dan _ di-escape.
             ->when($q !== '', function ($query) use ($q) {
-                $like = '%' . addcslashes($q, '%_\\') . '%';
+                $like = '%'.addcslashes($q, '%_\\').'%';
 
                 $query->where(fn ($w) => $w
                     ->where('users.name', 'like', $like)
@@ -144,12 +145,12 @@ class SubmissionListController extends Controller
             $submission = $submissions->get($student->id);
 
             return (object) [
-                'student'    => $student,
+                'student' => $student,
                 'submission' => $submission,
-                'status'     => match (true) {
+                'status' => match (true) {
                     $submission === null => 'belum',
                     $submission->is_late => 'terlambat',
-                    default              => 'tepat_waktu',
+                    default => 'tepat_waktu',
                 },
             ];
         });

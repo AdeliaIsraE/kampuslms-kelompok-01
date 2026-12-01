@@ -19,9 +19,7 @@ use Illuminate\View\View;
  */
 class AdminNotifikasiController extends Controller
 {
-    public function __construct(private readonly AdminNotifikasiService $notifikasi)
-    {
-    }
+    public function __construct(private readonly AdminNotifikasiService $notifikasi) {}
 
     public function index(Request $request): View
     {

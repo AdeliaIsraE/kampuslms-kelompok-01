@@ -77,12 +77,12 @@ class AuditStorageFiles extends Command
             return;
         }
 
-        $this->components->warn($title . ':');
+        $this->components->warn($title.':');
 
         $paths->take(50)->each(fn (string $path) => $this->line("  - {$path}"));
 
         if ($paths->count() > 50) {
-            $this->line('  ... dan ' . ($paths->count() - 50) . ' lainnya');
+            $this->line('  ... dan '.($paths->count() - 50).' lainnya');
         }
 
         $this->newLine();

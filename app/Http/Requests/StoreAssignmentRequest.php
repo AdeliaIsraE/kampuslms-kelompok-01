@@ -23,13 +23,13 @@ class StoreAssignmentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title'        => ['required', 'string', 'max:255'],
+            'title' => ['required', 'string', 'max:255'],
             'instructions' => ['required', 'string'],
-            'due_at'       => ['required', 'date', 'after:now'],
-            'max_score'    => ['required', 'integer', 'min:1', 'max:100'],
-            'allow_late'   => ['boolean'],
-            'status'       => ['required', Rule::in(Assignment::STATUSES)],
-            'attachment'   => [
+            'due_at' => ['required', 'date', 'after:now'],
+            'max_score' => ['required', 'integer', 'min:1', 'max:100'],
+            'allow_late' => ['boolean'],
+            'status' => ['required', Rule::in(Assignment::STATUSES)],
+            'attachment' => [
                 'nullable', 'file',
                 'mimes:pdf,doc,docx,ppt,pptx,xls,xlsx,zip,txt,jpg,jpeg,png',
                 'max:10240', // 10 MB
@@ -40,12 +40,12 @@ class StoreAssignmentRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'title'        => 'judul',
+            'title' => 'judul',
             'instructions' => 'instruksi',
-            'due_at'       => 'batas waktu',
-            'max_score'    => 'nilai maksimal',
-            'status'       => 'status',
-            'attachment'   => 'lampiran',
+            'due_at' => 'batas waktu',
+            'max_score' => 'nilai maksimal',
+            'status' => 'status',
+            'attachment' => 'lampiran',
         ];
     }
 }

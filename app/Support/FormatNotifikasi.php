@@ -40,7 +40,7 @@ class FormatNotifikasi
         return match (true) {
             $tgl->isToday() => "Hari Ini — {$tanggal}",
             $tgl->isYesterday() => "Kemarin — {$tanggal}",
-            default => $lokal->translatedFormat('l') . ", {$tanggal}",
+            default => $lokal->translatedFormat('l').", {$tanggal}",
         };
     }
 
@@ -66,14 +66,14 @@ class FormatNotifikasi
     public static function ukuran(int $byte): string
     {
         if ($byte >= 1048576) {
-            return number_format($byte / 1048576, 1, ',', '.') . ' MB';
+            return number_format($byte / 1048576, 1, ',', '.').' MB';
         }
 
         if ($byte >= 1024) {
-            return number_format($byte / 1024, 0, ',', '.') . ' KB';
+            return number_format($byte / 1024, 0, ',', '.').' KB';
         }
 
-        return $byte . ' B';
+        return $byte.' B';
     }
 
     /**

@@ -46,18 +46,15 @@ class CourseController extends Controller
         $mataKuliah = Course::query()
             ->visibleTo($request->user())
             ->with('lecturer')
-            ->when($request->filled('q'), fn ($query) =>
-                $query->where(fn ($q) =>
-                    $q->where('name', 'like', '%' . $request->q . '%')
-                      ->orWhere('code', 'like', '%' . $request->q . '%')))
-            ->when($request->filled('status'), fn ($query) =>
-                $query->where('status', $request->status))
+            ->when($request->filled('q'), fn ($query) => $query->where(fn ($q) => $q->where('name', 'like', '%'.$request->q.'%')
+                ->orWhere('code', 'like', '%'.$request->q.'%')))
+            ->when($request->filled('status'), fn ($query) => $query->where('status', $request->status))
             ->latest()
             ->paginate(15)
             ->withQueryString();
 
         return view('courses.index', [
-            'mataKuliah'  => $mataKuliah,
+            'mataKuliah' => $mataKuliah,
             'routePrefix' => $this->routePrefix($request),
         ]);
     }
@@ -71,7 +68,7 @@ class CourseController extends Controller
 
         return view('courses.create', [
             'routePrefix' => $this->routePrefix($request),
-            'lecturers'   => $this->lecturers(),
+            'lecturers' => $this->lecturers(),
         ]);
     }
 
@@ -85,7 +82,7 @@ class CourseController extends Controller
         Course::create($request->validated());
 
         return redirect()
-            ->route($this->routePrefix($request) . '.index')
+            ->route($this->routePrefix($request).'.index')
             ->with('success', 'Mata kuliah berhasil ditambahkan.');
     }
 
@@ -100,15 +97,15 @@ class CourseController extends Controller
         Gate::authorize('view', $mata_kuliah);
 
         $mata_kuliah->loadMissing('lecturer')->loadCount([
-        'materials',
-        'assignments',
-        'assignments as published_assignments_count' => fn ($q) => $q->where('status', 'published'),
-    ]);
+            'materials',
+            'assignments',
+            'assignments as published_assignments_count' => fn ($q) => $q->where('status', 'published'),
+        ]);
 
         $routePrefix = $this->routePrefix($request);
 
         $data = [
-            'mataKuliah'  => $mata_kuliah,
+            'mataKuliah' => $mata_kuliah,
             'routePrefix' => $routePrefix,
         ];
 
@@ -123,21 +120,21 @@ class CourseController extends Controller
 
             // Pilihan "Tambah Mahasiswa" hanya dibutuhkan bila route-nya ada
             // (admin dan dosen pengampu).
-            if (Route::has($routePrefix . '.mahasiswa.store')) {
+            if (Route::has($routePrefix.'.mahasiswa.store')) {
                 $data['available'] = User::query()
-                ->where('role', 'mahasiswa')
-                ->whereNotIn('id', $enrolled->modelKeys())
-                ->when($request->filled('q'), function ($query) use ($request) {
-                    $search = $request->q;
+                    ->where('role', 'mahasiswa')
+                    ->whereNotIn('id', $enrolled->modelKeys())
+                    ->when($request->filled('q'), function ($query) use ($request) {
+                        $search = $request->q;
 
-                    $query->where(function ($q) use ($search) {
-                        $q->where('name', 'like', '%' . $search . '%')
-                            ->orWhere('nim_nip', 'like', '%' . $search . '%');
-                    });
-                })
-                ->orderBy('name')
-                ->paginate(20)
-                ->withQueryString();
+                        $query->where(function ($q) use ($search) {
+                            $q->where('name', 'like', '%'.$search.'%')
+                                ->orWhere('nim_nip', 'like', '%'.$search.'%');
+                        });
+                    })
+                    ->orderBy('name')
+                    ->paginate(20)
+                    ->withQueryString();
             }
         }
 
@@ -152,9 +149,9 @@ class CourseController extends Controller
         Gate::authorize('update', $mata_kuliah);
 
         return view('courses.edit', [
-            'mataKuliah'  => $mata_kuliah,
+            'mataKuliah' => $mata_kuliah,
             'routePrefix' => $this->routePrefix($request),
-            'lecturers'   => $this->lecturers(),
+            'lecturers' => $this->lecturers(),
         ]);
     }
 
@@ -168,7 +165,7 @@ class CourseController extends Controller
         $mata_kuliah->update($request->validated());
 
         return redirect()
-            ->route($this->routePrefix($request) . '.index')
+            ->route($this->routePrefix($request).'.index')
             ->with('success', 'Mata kuliah berhasil diperbarui.');
     }
 
@@ -194,12 +191,12 @@ class CourseController extends Controller
             }
 
             return redirect()
-                ->route($this->routePrefix($request) . '.index')
+                ->route($this->routePrefix($request).'.index')
                 ->with('error', 'Mata kuliah tidak dapat dihapus karena masih memiliki data terkait.');
         }
 
         return redirect()
-            ->route($this->routePrefix($request) . '.index')
+            ->route($this->routePrefix($request).'.index')
             ->with('success', 'Mata kuliah berhasil dihapus.');
     }
 

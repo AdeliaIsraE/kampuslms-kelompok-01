@@ -31,7 +31,7 @@ class AssignmentFactory extends Factory
             // created_by wajib (NOT NULL): default-nya dosen pengampu MK tugas ini.
             // Urutan kunci penting: harus setelah 'course_id'.
             'created_by' => fn (array $attrs) => Course::findOrFail($attrs['course_id'])->lecturer_id,
-            'title' => 'Tugas ' . fake('id_ID')->word(),
+            'title' => 'Tugas '.fake('id_ID')->word(),
             'instructions' => fake('id_ID')->paragraph(),
             'due_at' => fake()->dateTimeBetween('+2 days', '+2 weeks'),
             'max_score' => 100,

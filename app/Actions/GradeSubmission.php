@@ -33,8 +33,8 @@ class GradeSubmission
 
         $attributes = [
             'graded_by' => $grader->id,
-            'score'     => $score,
-            'feedback'  => $feedback,
+            'score' => $score,
+            'feedback' => $feedback,
             'graded_at' => now(),
         ];
 

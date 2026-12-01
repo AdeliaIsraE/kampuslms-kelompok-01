@@ -44,10 +44,10 @@ class MaterialController extends Controller
 
         if ($data['type'] === 'link') {
             return $data + [
-                'file_path'     => null,
+                'file_path' => null,
                 'original_name' => null,
-                'file_size'     => null,
-                'mime_type'     => null,
+                'file_size' => null,
+                'mime_type' => null,
             ];
         }
 
@@ -59,8 +59,8 @@ class MaterialController extends Controller
             // getClientMimeType() = klaim browser (bisa dipalsukan), hanya cadangan.
             $meta = [
                 'original_name' => $file->getClientOriginalName(),
-                'file_size'     => $file->getSize(),
-                'mime_type'     => $file->getMimeType() ?? $file->getClientMimeType(),
+                'file_size' => $file->getSize(),
+                'mime_type' => $file->getMimeType() ?? $file->getClientMimeType(),
             ];
 
             // store() memberi nama acak, jadi nama asli tidak dipakai di disk.
@@ -87,9 +87,9 @@ class MaterialController extends Controller
             ->withQueryString();
 
         return view('materials.index', [
-            'course'    => $course,
+            'course' => $course,
             'materials' => $materials,
-            'role'      => $this->role(),
+            'role' => $this->role(),
         ]);
     }
 
@@ -102,7 +102,7 @@ class MaterialController extends Controller
 
         return view('materials.create', [
             'course' => $course,
-            'role'   => $this->role(),
+            'role' => $this->role(),
         ]);
     }
 
@@ -133,7 +133,7 @@ class MaterialController extends Controller
         }
 
         return redirect()
-            ->route($this->role() . '.mata-kuliah.materi.index', $course)
+            ->route($this->role().'.mata-kuliah.materi.index', $course)
             ->with('success', 'Materi berhasil ditambahkan.');
     }
 
@@ -146,8 +146,8 @@ class MaterialController extends Controller
 
         return view('materials.show', [
             'material' => $material,
-            'course'   => $material->course,
-            'role'     => $this->role(),
+            'course' => $material->course,
+            'role' => $this->role(),
         ]);
     }
 
@@ -160,8 +160,8 @@ class MaterialController extends Controller
 
         return view('materials.edit', [
             'material' => $material,
-            'course'   => $material->course,
-            'role'     => $this->role(),
+            'course' => $material->course,
+            'role' => $this->role(),
         ]);
     }
 
@@ -194,7 +194,7 @@ class MaterialController extends Controller
         }
 
         return redirect()
-            ->route($this->role() . '.materi.show', $material)
+            ->route($this->role().'.materi.show', $material)
             ->with('success', 'Materi berhasil diperbarui.');
     }
 
@@ -206,7 +206,7 @@ class MaterialController extends Controller
         Gate::authorize('delete', $material);
 
         $course = $material->course;
-        $path   = $material->file_path;
+        $path = $material->file_path;
 
         // Hapus baris DULU, berkas fisik SETELAH berhasil. Kalau urutannya terbalik
         // dan delete() gagal, materi tetap ada tapi berkasnya sudah hilang.
@@ -217,7 +217,7 @@ class MaterialController extends Controller
         }
 
         return redirect()
-            ->route($this->role() . '.mata-kuliah.materi.index', $course)
+            ->route($this->role().'.mata-kuliah.materi.index', $course)
             ->with('success', 'Materi berhasil dihapus.');
     }
 

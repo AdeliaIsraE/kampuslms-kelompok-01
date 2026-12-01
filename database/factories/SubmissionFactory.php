@@ -29,8 +29,8 @@ class SubmissionFactory extends Factory
             'assignment_id' => Assignment::factory(),
             'user_id' => User::factory()->mahasiswa(),
             // Pola path sama dengan SubmitAssignment: submissions/{assignment_id}/{nama-acak}
-            'file_path' => fn (array $attrs) => "submissions/{$attrs['assignment_id']}/" . fake()->uuid() . '.pdf',
-            'original_name' => 'tugas_' . fake()->word() . '.pdf',
+            'file_path' => fn (array $attrs) => "submissions/{$attrs['assignment_id']}/".fake()->uuid().'.pdf',
+            'original_name' => 'tugas_'.fake()->word().'.pdf',
             'file_size' => fake()->numberBetween(50_000, 3_000_000),
             'note' => fake()->boolean(30) ? fake('id_ID')->sentence() : null,
             'submitted_at' => now(),

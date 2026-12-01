@@ -34,8 +34,8 @@ class AssignmentController extends Controller
         // getClientMimeType() = klaim browser, hanya cadangan.
         $meta = [
             'original_name' => $file->getClientOriginalName(),
-            'file_size'     => $file->getSize(),
-            'mime_type'     => $file->getMimeType() ?? $file->getClientMimeType(),
+            'file_size' => $file->getSize(),
+            'mime_type' => $file->getMimeType() ?? $file->getClientMimeType(),
         ];
 
         return $meta + [
@@ -46,10 +46,10 @@ class AssignmentController extends Controller
     private function clearAttachment(): array
     {
         return [
-            'file_path'     => null,
+            'file_path' => null,
             'original_name' => null,
-            'file_size'     => null,
-            'mime_type'     => null,
+            'file_size' => null,
+            'mime_type' => null,
         ];
     }
 
@@ -69,9 +69,9 @@ class AssignmentController extends Controller
             ->withQueryString();
 
         return view('assignments.index', [
-            'course'      => $course,
+            'course' => $course,
             'assignments' => $assignments,
-            'role'        => $this->role(),
+            'role' => $this->role(),
         ]);
     }
 
@@ -82,7 +82,7 @@ class AssignmentController extends Controller
 
         return view('assignments.create', [
             'course' => $course,
-            'role'   => $this->role(),
+            'role' => $this->role(),
         ]);
     }
 
@@ -114,7 +114,7 @@ class AssignmentController extends Controller
         }
 
         return redirect()
-            ->route($this->role() . '.mata-kuliah.tugas.index', $course)
+            ->route($this->role().'.mata-kuliah.tugas.index', $course)
             ->with('success', 'Tugas berhasil ditambahkan.');
     }
 
@@ -152,11 +152,11 @@ class AssignmentController extends Controller
         }
 
         return view('assignments.show', [
-            'assignment'   => $assignment,
-            'course'       => $assignment->course,
+            'assignment' => $assignment,
+            'course' => $assignment->course,
             'mySubmission' => $mySubmission,
-            'submissions'  => $submissions,
-            'role'         => $this->role(),
+            'submissions' => $submissions,
+            'role' => $this->role(),
         ]);
     }
 
@@ -167,8 +167,8 @@ class AssignmentController extends Controller
 
         return view('assignments.edit', [
             'assignment' => $assignment,
-            'course'     => $assignment->course,
-            'role'       => $this->role(),
+            'course' => $assignment->course,
+            'role' => $this->role(),
         ]);
     }
 
@@ -207,7 +207,7 @@ class AssignmentController extends Controller
         }
 
         return redirect()
-            ->route($this->role() . '.tugas.show', $assignment)
+            ->route($this->role().'.tugas.show', $assignment)
             ->with('success', 'Tugas berhasil diperbarui.');
     }
 
@@ -224,7 +224,7 @@ class AssignmentController extends Controller
         $assignment->delete();
 
         return redirect()
-            ->route($this->role() . '.mata-kuliah.tugas.index', $course)
+            ->route($this->role().'.mata-kuliah.tugas.index', $course)
             ->with('success', 'Tugas berhasil dihapus.');
     }
 

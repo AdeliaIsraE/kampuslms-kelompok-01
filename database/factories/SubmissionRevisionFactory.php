@@ -37,9 +37,9 @@ class SubmissionRevisionFactory extends Factory
             // Pola path sama dengan SubmitAssignment: submissions/{assignment_id}/{nama-acak}
             // Urutan kunci penting: setelah 'submission_id'.
             'file_path' => fn (array $attrs) => 'submissions/'
-                . Submission::findOrFail($attrs['submission_id'])->assignment_id
-                . '/' . fake()->uuid() . '.pdf',
-            'original_name' => 'tugas_' . fake()->word() . '.pdf',
+                .Submission::findOrFail($attrs['submission_id'])->assignment_id
+                .'/'.fake()->uuid().'.pdf',
+            'original_name' => 'tugas_'.fake()->word().'.pdf',
             'file_size' => fake()->numberBetween(50_000, 3_000_000),
             'note' => fake()->boolean(30) ? fake('id_ID')->sentence() : null,
             'submitted_at' => now(),

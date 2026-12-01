@@ -27,7 +27,7 @@ class PasswordResetController extends Controller
             'email' => ['required', 'email', 'max:150'],
         ], [
             'email.required' => 'Email wajib diisi.',
-            'email.email'    => 'Format email tidak valid.',
+            'email.email' => 'Format email tidak valid.',
         ]);
 
         // Hasilnya sengaja diabaikan: respons selalu sama, baik email terdaftar
@@ -57,28 +57,28 @@ class PasswordResetController extends Controller
     public function reset(Request $request)
     {
         $request->validate([
-            'token'    => ['required', 'string'],
-            'email'    => ['required', 'email', 'max:150'],
+            'token' => ['required', 'string'],
+            'email' => ['required', 'email', 'max:150'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ], [
-            'email.required'     => 'Email wajib diisi.',
-            'email.email'        => 'Format email tidak valid.',
-            'password.required'  => 'Kata sandi baru wajib diisi.',
-            'password.min'       => 'Kata sandi minimal 8 karakter.',
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'password.required' => 'Kata sandi baru wajib diisi.',
+            'password.min' => 'Kata sandi minimal 8 karakter.',
             'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
         ]);
 
         $status = Password::reset(
             [
-                'email'                 => mb_strtolower(trim($request->email)),
-                'password'              => $request->password,
+                'email' => mb_strtolower(trim($request->email)),
+                'password' => $request->password,
                 'password_confirmation' => $request->password_confirmation,
-                'token'                 => $request->token,
+                'token' => $request->token,
             ],
             function ($user, string $password) {
                 // Cast 'hashed' pada model User yang meng-hash password.
                 $user->forceFill([
-                    'password'       => $password,
+                    'password' => $password,
                     'remember_token' => Str::random(60),
                 ])->save();
 

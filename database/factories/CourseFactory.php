@@ -15,7 +15,7 @@ class CourseFactory extends Factory
         ];
 
         return [
-            'code' => 'SI' . fake()->unique()->numerify('#######'),
+            'code' => 'SI'.fake()->unique()->numerify('#######'),
             'name' => fake()->randomElement($names),
             'description' => fake('id_ID')->sentence(12),
             'sks' => fake()->numberBetween(2, 4),
