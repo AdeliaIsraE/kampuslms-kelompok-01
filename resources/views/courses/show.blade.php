@@ -129,7 +129,7 @@
                                             <td>{{ $student->nim_nip }}</td>
                                             <td>
                                                 {{ $student->pivot->enrolled_at
-                                                    ? \App\Support\FormatTanggal::ringkas($student->pivot->enrolled_at)
+                                                    ? \App\Support\FormatTanggal::tanggal($student->pivot->enrolled_at)
                                                     : '—' }}
                                             </td>
                                             @if ($canEnroll)
