@@ -25,7 +25,7 @@
                     <h1 class="mk-title as-title">{{ $assignment->title }}</h1>
                 </div>
                 @if (in_array($role, ['dosen', 'admin']))
-                    <span class="mk-chip mk-chip--{{ $assignment->status }} as-status">{{ ucfirst($assignment->status) }}</span>
+                    <span class="mk-chip mk-chip--{{ $assignment->status }} as-status">{{ $assignment->status_label }}</span>
                 @endif
             </div>
 
@@ -46,7 +46,7 @@
                     </span>
                     <div class="as-info__text">
                         <span class="as-info__label">Batas Waktu</span>
-                        <span class="as-info__value">{{ $assignment->due_at?->translatedFormat('d F Y, H:i') ?? 'Tanpa batas waktu' }}</span>
+                        <span class="as-info__value">{{ \App\Support\FormatTanggal::panjang($assignment->due_at) ?? 'Tanpa batas waktu' }}</span>
                     </div>
                 </div>
                 <div class="as-info__item">
@@ -93,12 +93,12 @@
             @if ($canEdit || $canDelete)
                 <div class="mk-form-actions as-actions">
                     @if ($canEdit)
-                        <a href="{{ route($role . '.tugas.edit', $assignment) }}" class="mk-btn-primary">Edit</a>
+                        <a href="{{ route($role . '.tugas.edit', $assignment) }}" class="mk-btn-primary">Ubah</a>
                     @endif
 
                     @if ($canDelete)
                         <form action="{{ route($role . '.tugas.destroy', $assignment) }}" method="POST"
-                              onsubmit="return confirm('Yakin ingin menghapus tugas ini?');">
+                              onsubmit="return confirm('Yakin ingin menghapus tugas ini? Semua pengumpulan mahasiswa beserta berkasnya ikut terhapus permanen.');">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="mk-btn-danger">Hapus</button>
@@ -134,7 +134,7 @@
 
             @if ($mySubmission)
                 <p>
-                    Dikumpulkan {{ $mySubmission->submitted_at->translatedFormat('d F Y, H:i') }}
+                    Dikumpulkan {{ \App\Support\FormatTanggal::panjang($mySubmission->submitted_at) }}
                     @if ($mySubmission->is_late)
                         <strong>(Terlambat)</strong>
                     @endif
@@ -154,7 +154,7 @@
                         @foreach ($mySubmission->revisions->sortByDesc('version_number') as $revision)
                             <li>
                                 Versi {{ $revision->version_number }} &middot;
-                                {{ $revision->submitted_at->translatedFormat('d F Y, H:i') }}
+                                {{ \App\Support\FormatTanggal::panjang($revision->submitted_at) }}
                                 @if ($revision->is_late)
                                     <strong>(Terlambat)</strong>
                                 @endif
@@ -173,7 +173,7 @@
                 @endif
 
                 @if ($myGrade && $myGrade->is_published)
-                    <p>Nilai: {{ $myGrade->score }} / {{ $assignment->max_score }}</p>
+                    <p>Nilai: {{ \App\Support\FormatAngka::nilai($myGrade->score) }} / {{ $assignment->max_score }}</p>
                     @if ($staleGrade)
                         <p><em>Nilai ini untuk pengumpulan sebelumnya. Pengumpulan terbaru Anda menunggu dinilai ulang.</em></p>
                     @endif

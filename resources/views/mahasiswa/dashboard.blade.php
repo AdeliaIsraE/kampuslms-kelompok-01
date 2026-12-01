@@ -16,21 +16,21 @@
             'ikon'  => 'bintang',
             'judul' => 'IPK',
             'nilai' => '3.75',
-            'desc'  => 'Indeks Prestasi Kumulatif kamu dari seluruh semester yang sudah ditempuh.',
+            'desc'  => 'Indeks Prestasi Kumulatif Anda dari seluruh semester yang sudah ditempuh.',
         ],
         [
             'no'    => 2,
             'ikon'  => 'tumpuk',
             'judul' => 'Total SKS',
             'nilai' => 7,
-            'desc'  => 'Jumlah satuan kredit semester yang sudah kamu kumpulkan sampai saat ini.',
+            'desc'  => 'Jumlah satuan kredit semester yang sudah Anda kumpulkan sampai saat ini.',
         ],
         [
             'no'    => 3,
             'ikon'  => 'buku',
             'judul' => 'Mata Kuliah Diambil',
             'nilai' => $courses->count(),
-            'desc'  => 'Mata kuliah yang sedang kamu ikuti pada semester berjalan.',
+            'desc'  => 'Mata kuliah yang sedang Anda ikuti pada semester berjalan.',
         ],
     ];
     // Blok "Semester overview": daftar mata kuliah yang diikuti mahasiswa ini,
@@ -53,9 +53,9 @@
     $warna = ['pink', 'purple', 'blue', 'orange', 'pink'];
 @endphp
 
-<x-layout title="Dashboard Mahasiswa" role="mahasiswa" full-footer>
+<x-layout title="Dasbor Mahasiswa" role="mahasiswa" full-footer>
     <section class="dash">
-        <x-dash-hero portal="Portal Mahasiswa" title="Dashboard Mahasiswa" :bell="false" search-label="Cari mata kuliah..." />
+        <x-dash-hero portal="Portal Mahasiswa" title="Dasbor Mahasiswa" :bell="false" search-label="Cari mata kuliah..." />
 
         <div class="admin-metrics admin-metrics--flow">
             @foreach ($cards as $card)

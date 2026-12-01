@@ -6,13 +6,13 @@
       $routePrefix -> mis. 'admin.mata-kuliah'
       $lecturers   -> daftar user ber-role dosen (id, name, nim_nip)
 --}}
-<x-layout title="Edit Mata Kuliah">
+<x-layout title="Ubah Mata Kuliah">
 
     <div class="admin-form-page">
 
         <header class="admin-form-heading">
             <p class="admin-form-eyebrow">ADMINISTRATOR / KELOLA MATA KULIAH</p>
-            <h1>Edit Mata Kuliah</h1>
+            <h1>Ubah Mata Kuliah</h1>
             <p>Perbarui informasi mata kuliah dan dosen pengampunya.</p>
         </header>
 
@@ -52,8 +52,8 @@
                     </label>
 
                     <select name="status" id="status" class="form-control">
-                        <option value="">-- Pilih Status --</option>
-                        @foreach (['draft' => 'Draft', 'active' => 'Active', 'archived' => 'Archived'] as $value => $label)
+                        <option value="">Pilih status</option>
+                        @foreach (\App\Models\Course::LABEL_STATUS as $value => $label)
                             <option value="{{ $value }}" @selected(old('status', $mataKuliah->status) === $value)>
                                 {{ $label }}
                             </option>
@@ -136,7 +136,7 @@
                     </label>
 
                     <select name="lecturer_id" id="lecturer_id" class="form-control">
-                        <option value="">-- Pilih Dosen --</option>
+                        <option value="">Pilih dosen</option>
                         @foreach ($lecturers as $lecturer)
                             <option value="{{ $lecturer->id }}"
                                 @selected((int) old('lecturer_id', $mataKuliah->lecturer_id) === $lecturer->id)>

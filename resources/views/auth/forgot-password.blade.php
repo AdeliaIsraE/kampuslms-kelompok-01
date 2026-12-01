@@ -54,7 +54,7 @@
                 <div class="form-actions">
 
                     <button type="submit" class="btn btn-primary">
-                        Kirim Tautan Reset
+                        Kirim Tautan Atur Ulang
                     </button>
 
                     <a href="{{ route('login') }}" class="btn btn-secondary">

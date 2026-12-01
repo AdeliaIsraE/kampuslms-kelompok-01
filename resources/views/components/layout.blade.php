@@ -51,16 +51,16 @@
 
         $menus = [
             'admin' => [
-                ['Dashboard',   'admin.dashboard',          'admin.dashboard'],
-                ['Kelola User', 'admin.users.index',        'admin.users.*'],
+                ['Dasbor',   'admin.dashboard',          'admin.dashboard'],
+                ['Kelola Pengguna', 'admin.users.index',        'admin.users.*'],
                 ['Mata Kuliah', 'admin.mata-kuliah.index',  'admin.mata-kuliah.*'],
             ],
             'dosen' => [
-                ['Dashboard',   'dosen.dashboard',          'dosen.dashboard'],
+                ['Dasbor',   'dosen.dashboard',          'dosen.dashboard'],
                 ['Mata Kuliah', 'dosen.mata-kuliah.index',  'dosen.mata-kuliah.*'],
             ],
             'mahasiswa' => [
-                ['Dashboard',   'mahasiswa.dashboard',          'mahasiswa.dashboard'],
+                ['Dasbor',   'mahasiswa.dashboard',          'mahasiswa.dashboard'],
                 ['Mata Kuliah', 'mahasiswa.mata-kuliah.index',  'mahasiswa.mata-kuliah.*'],
                 ['Nilai',       'mahasiswa.nilai',              'mahasiswa.nilai'],
             ],

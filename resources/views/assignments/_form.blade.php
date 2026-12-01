@@ -129,7 +129,7 @@
         <div class="mk-field">
             <label for="status" class="mk-label">Status Tugas</label>
             <select id="status" name="status" class="mk-input">
-                @foreach (['draft' => 'Draft (belum terlihat mahasiswa)', 'published' => 'Published (terlihat mahasiswa)'] as $value => $label)
+                @foreach (['draft' => 'Draf (belum terlihat mahasiswa)', 'published' => 'Diterbitkan (terlihat mahasiswa)'] as $value => $label)
                     <option
                         value="{{ $value }}"
                         @selected(old('status', $assignment->status ?? 'draft') === $value)

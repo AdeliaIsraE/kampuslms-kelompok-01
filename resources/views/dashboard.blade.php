@@ -39,7 +39,7 @@
 
     <section style="background:#FFF8F0; border:1px solid #DEA249; border-radius:6px; padding:1.5rem;">
 
-        <h2 style="font-size:1.1rem; margin-top:0; margin-bottom:1rem; color:#CB125E;">Semester overview</h2>
+        <h2 style="font-size:1.1rem; margin-top:0; margin-bottom:1rem; color:#CB125E;">Ringkasan Semester</h2>
 
         @foreach ($semesters as $semester)
             <details @if ($semester['aktif']) open @endif

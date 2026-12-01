@@ -28,7 +28,7 @@
             'ikon' => 'buku',
             'judul' => 'Mata Kuliah Diampu',
             'nilai' => $totalMk,
-            'desc' => 'Total mata kuliah yang kamu ampu pada semester berjalan.',
+            'desc' => 'Total mata kuliah yang Anda ampu pada semester berjalan.',
         ],
         [
             'no' => 2,
@@ -42,7 +42,7 @@
             'ikon' => 'orang',
             'judul' => 'Total Peserta',
             'nilai' => $totalPeserta,
-            'desc' => 'Jumlah peserta yang terdaftar di seluruh mata kuliah yang kamu ampu.',
+            'desc' => 'Jumlah peserta yang terdaftar di seluruh mata kuliah yang Anda ampu.',
         ],
     ];
 
@@ -63,11 +63,11 @@
     $warna = ['pink', 'purple', 'blue'];
 @endphp
 
-<x-layout title="Dashboard Dosen" role="dosen" full-footer>
+<x-layout title="Dasbor Dosen" role="dosen" full-footer>
     <section class="dash">
         <x-dash-hero
             portal="Portal Dosen"
-            title="Dashboard Dosen"
+            title="Dasbor Dosen"
             :bell="false"
             search-label="Cari mata kuliah..."
         />
@@ -99,7 +99,7 @@
                     <p class="admin-section-eyebrow">PENGELOLAAN</p>
                     <h2 class="admin-section-title">Tugas</h2>
                     <p class="admin-section-description">
-                        Melihat tugas di mata kuliah yang kamu ampu: yang sudah siap dikerjakan dan yang masih disimpan sebagai draf.
+                        Melihat tugas di mata kuliah yang Anda ampu: yang sudah siap dikerjakan dan yang masih disimpan sebagai draf.
                     </p>
                 </div>
 
@@ -159,6 +159,6 @@
         semester=""
         :mata-kuliah="$mataKuliahSemester"
         :show-calendar="false"
-        empty-text="Belum ada mata kuliah yang kamu ampu."
+        empty-text="Belum ada mata kuliah yang Anda ampu."
     />
 </x-layout>

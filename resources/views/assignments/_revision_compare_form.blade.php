@@ -17,7 +17,7 @@
             <select id="cmp-a-{{ $submission->id }}" name="a" class="mk-input">
                 @foreach ($sortedRevisions as $rev)
                     <option value="{{ $rev->version_number }}" @selected((int) $selA === (int) $rev->version_number)>
-                        Versi {{ $rev->version_number }} &middot; {{ $rev->submitted_at->translatedFormat('d M Y, H:i') }}
+                        Versi {{ $rev->version_number }} &middot; {{ \App\Support\FormatTanggal::panjang($rev->submitted_at) }}
                     </option>
                 @endforeach
             </select>
@@ -28,7 +28,7 @@
             <select id="cmp-b-{{ $submission->id }}" name="b" class="mk-input">
                 @foreach ($sortedRevisions as $rev)
                     <option value="{{ $rev->version_number }}" @selected((int) $selB === (int) $rev->version_number)>
-                        Versi {{ $rev->version_number }} &middot; {{ $rev->submitted_at->translatedFormat('d M Y, H:i') }}
+                        Versi {{ $rev->version_number }} &middot; {{ \App\Support\FormatTanggal::panjang($rev->submitted_at) }}
                     </option>
                 @endforeach
             </select>

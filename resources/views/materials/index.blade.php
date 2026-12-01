@@ -42,7 +42,7 @@
                             <span class="mk-chip mk-chip--{{ $material->type }}">
                                 {{ $material->type === 'file' ? 'Berkas' : 'Tautan' }}
                             </span>
-                            Diunggah {{ $material->created_at->translatedFormat('d F Y') }}
+                            Diunggah {{ \App\Support\FormatTanggal::tanggal($material->created_at) }}
                             @if ($material->type === 'file' && $material->original_name)
                                 &middot; {{ $material->original_name }}
                                 @if ($material->file_size_human)
@@ -55,11 +55,11 @@
                     @if ($canEdit || $canDelete)
                         <div class="mk-list-actions">
                             @if ($canEdit)
-                                <a href="{{ route($role . '.materi.edit', $material) }}" class="mk-btn-ghost">Edit</a>
+                                <a href="{{ route($role . '.materi.edit', $material) }}" class="mk-btn-ghost">Ubah</a>
                             @endif
                             @if ($canDelete)
                                 <form action="{{ route($role . '.materi.destroy', $material) }}" method="POST"
-                                      onsubmit="return confirm('Yakin ingin menghapus materi ini?');">
+                                      onsubmit="return confirm('Yakin ingin menghapus materi ini? Berkas materi ikut terhapus permanen.');">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="mk-btn-danger">Hapus</button>

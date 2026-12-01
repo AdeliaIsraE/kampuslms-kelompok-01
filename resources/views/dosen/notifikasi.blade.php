@@ -34,7 +34,7 @@
                 </div>
             </div>
             <p class="dash-hero__sub">
-                Pantau pengumpulan tugas mahasiswa dan antrean penilaian di mata kuliah yang kamu ampu.
+                Pantau pengumpulan tugas mahasiswa dan antrean penilaian di mata kuliah yang Anda ampu.
             </p>
             <span class="dash-hero__status">
                 <i></i>{{ $ringkasan['kumpulHariIni'] }} pengumpulan hari ini
@@ -56,7 +56,7 @@
                 <div class="admin-metric__number">{{ $ringkasan['menunggu'] }}</div>
                 <div class="admin-metric__label">Perlu Dinilai</div>
                 <div class="admin-metric__caption">
-                    Pengumpulan yang belum kamu beri nilai.
+                    Pengumpulan yang belum Anda beri nilai.
                     @if ($ringkasan['menungguTelat'] > 0)
                         {{ $ringkasan['menungguTelat'] }} di antaranya terlambat.
                     @endif
@@ -117,7 +117,7 @@
                 <div class="admin-metric__number">{{ $ringkasan['tugasAktif'] }}</div>
                 <div class="admin-metric__label">Tugas Aktif</div>
                 <div class="admin-metric__caption">
-                    Tugas terbit yang belum lewat batas waktu, tersebar di {{ $ringkasan['tugasAktifMk'] }} mata kuliah.
+                    Tugas diterbitkan yang belum lewat batas waktu, tersebar di {{ $ringkasan['tugasAktifMk'] }} mata kuliah.
                 </div>
             </article>
         </section>
@@ -168,7 +168,7 @@
 
                         @if ($filterAktif)
                             <a href="{{ route('dosen.notifikasi', array_filter(['tab' => $tab === 'semua' ? null : $tab])) }}"
-                               class="notif-btn">Reset</a>
+                               class="notif-btn">Atur Ulang</a>
                         @endif
                     </form>
                 </div>
@@ -176,7 +176,7 @@
                 @if ($belumDibaca > 0)
                     <form method="POST" action="{{ route('dosen.notifikasi.dibaca-semua') }}" class="notif-markall">
                         @csrf
-                        <button type="submit" class="notif-btn">Tandai semua dibaca ({{ $belumDibaca }})</button>
+                        <button type="submit" class="notif-btn">Tandai Semua Dibaca ({{ $belumDibaca }})</button>
                     </form>
                 @endif
 
@@ -267,7 +267,7 @@
                     <div class="notif-empty">
                         <p>
                             @if ($mataKuliah->isEmpty())
-                                Kamu belum mengampu mata kuliah, jadi belum ada pengumpulan untuk ditampilkan.
+                                Anda belum mengampu mata kuliah, jadi belum ada pengumpulan untuk ditampilkan.
                             @elseif ($filterAktif)
                                 Tidak ada pengumpulan yang cocok dengan filter ini.
                             @else
@@ -275,7 +275,7 @@
                             @endif
                         </p>
                         @if ($filterAktif)
-                            <a class="notif-btn" href="{{ route('dosen.notifikasi', array_filter(['tab' => $tab === 'semua' ? null : $tab])) }}">Reset filter</a>
+                            <a class="notif-btn" href="{{ route('dosen.notifikasi', array_filter(['tab' => $tab === 'semua' ? null : $tab])) }}">Atur Ulang Filter</a>
                         @endif
                     </div>
                 @endforelse
@@ -320,7 +320,7 @@
                     <p class="notif-card__eyebrow">ANTREAN</p>
                     <h2 class="notif-card__title">Antrean Penilaian</h2>
                     <p class="notif-card__desc">
-                        Mata kuliah dengan pengumpulan yang paling banyak belum kamu nilai.
+                        Mata kuliah dengan pengumpulan yang paling banyak belum Anda nilai.
                     </p>
 
                     @forelse ($antrean as $mkAntre)
@@ -337,15 +337,15 @@
                             </p>
                         </div>
                     @empty
-                        <p class="notif-card__empty">Belum ada pengumpulan di mata kuliahmu.</p>
+                        <p class="notif-card__empty">Belum ada pengumpulan di mata kuliah Anda.</p>
                     @endforelse
                 </section>
 
                 <section class="notif-card">
                     <p class="notif-card__eyebrow">TENGGAT</p>
-                    <h2 class="notif-card__title">Jadwal Batas Tugas</h2>
+                    <h2 class="notif-card__title">Jadwal Batas Waktu</h2>
                     <p class="notif-card__desc">
-                        Tugas terbit di mata kuliahmu yang batas pengumpulannya paling dekat.
+                        Tugas diterbitkan di mata kuliah Anda yang batas waktunya paling dekat.
                     </p>
 
                     @forelse ($tenggat as $t)

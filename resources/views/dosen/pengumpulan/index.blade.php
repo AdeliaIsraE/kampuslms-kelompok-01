@@ -31,7 +31,7 @@
 
             <a href="{{ route('dosen.dashboard') }}" class="submission-back">
                 <span aria-hidden="true">&larr;</span>
-                Kembali ke Dashboard
+                Kembali ke Dasbor
             </a>
 
             <span class="hero-orb hero-orb-one"></span>
@@ -128,10 +128,10 @@
                     @if ($selected)
                         <p>
                             {{ $selected->title }} &middot; {{ $selected->course->name }}
-                            &middot; Tenggat:
-                            {{ $selected->due_at?->translatedFormat('d M Y, H.i') ?? 'Tanpa batas waktu' }}
+                            &middot; Batas waktu:
+                            {{ \App\Support\FormatTanggal::panjang($selected->due_at) ?? 'Tanpa batas waktu' }}
                             &middot;
-                            <a href="{{ route('dosen.tugas.show', $selected) }}">Buka tugas &amp; beri nilai</a>
+                            <a href="{{ route('dosen.tugas.show', $selected) }}">Lihat tugas &amp; beri nilai</a>
                         </p>
                     @else
                         <p>Pilih tugas untuk melihat status pengumpulan.</p>
@@ -152,7 +152,7 @@
                 <label class="submission-filter-wrap">
                     <span>Tugas</span>
                     <select name="tugas" aria-label="Pilih tugas" onchange="this.form.submit()">
-                        <option value="">— Pilih tugas —</option>
+                        <option value="">Pilih tugas</option>
                         @foreach ($assignments as $assignment)
                             <option value="{{ $assignment->id }}" @selected($selected && $selected->id === $assignment->id)>
                                 {{ $assignment->course->code }} &middot; {{ $assignment->title }}
@@ -195,8 +195,8 @@
             @if ($assignments->isEmpty())
                 <div class="submission-empty">
                     <span class="empty-icon" aria-hidden="true">⌕</span>
-                    <strong>Belum ada tugas yang dipublikasikan</strong>
-                    <p>Tugas berstatus draft tidak muncul di sini.</p>
+                    <strong>Belum ada tugas yang diterbitkan</strong>
+                    <p>Tugas berstatus draf tidak muncul di sini.</p>
                 </div>
 
             @elseif (! $selected)
@@ -245,11 +245,11 @@
                                         <span class="assignment-name">{{ $selected->title }}</span>
                                     </td>
 
-                                    <td>{{ $selected->due_at?->translatedFormat('d M Y, H.i') ?? '—' }}</td>
+                                    <td>{{ \App\Support\FormatTanggal::panjang($selected->due_at) ?? '—' }}</td>
 
                                     <td>
                                         @if ($row->submission)
-                                            {{ $row->submission->submitted_at->translatedFormat('d M Y, H.i') }}
+                                            {{ \App\Support\FormatTanggal::panjang($row->submission->submitted_at) }}
                                             <br>
                                             <small>
                                                 <a href="{{ route('pengumpulan.unduh', $row->submission) }}">{{ $row->submission->original_name }}</a>

@@ -41,7 +41,7 @@
                 </div>
             </div>
             <p class="dash-hero__sub">
-                Pantau nilai tugas, nilai akhir sementara per mata kuliah, dan feedback dari dosen pengampu.
+                Pantau nilai tugas, nilai akhir sementara per mata kuliah, dan masukan dari dosen pengampu.
             </p>
             <span class="dash-hero__status">
                 <i></i>Nilai sementara &middot; {{ $ringkasan['tugasDinilai'] }} dari {{ $ringkasan['tugasTotal'] }} tugas sudah dinilai
@@ -60,7 +60,7 @@
                     <span class="admin-metric__index">01</span>
                 </div>
                 <div class="admin-metric__number">
-                    {{ $ringkasan['ips'] !== null ? $fmt($ringkasan['ips']) : '-' }}<small class="nilai-unit">/ 4,00</small>
+                    {{ $ringkasan['ips'] !== null ? $fmt($ringkasan['ips']) : '—' }}<small class="nilai-unit">/ 4,00</small>
                 </div>
                 <div class="admin-metric__label">IP Sementara</div>
                 <div class="admin-metric__caption">
@@ -83,7 +83,7 @@
                     <span class="admin-metric__index">02</span>
                 </div>
                 <div class="admin-metric__number">
-                    {{ $ringkasan['rata'] !== null ? $fmt($ringkasan['rata'], 1) : '-' }}<small class="nilai-unit">/ 100</small>
+                    {{ $ringkasan['rata'] !== null ? $fmt($ringkasan['rata'], 1) : '—' }}<small class="nilai-unit">/ 100</small>
                 </div>
                 <div class="admin-metric__label">Rata-rata Nilai</div>
                 <div class="admin-metric__caption">Rata-rata nilai akhir sementara seluruh mata kuliah yang sudah bernilai.</div>
@@ -120,7 +120,7 @@
                 </div>
                 <div class="admin-metric__number">{{ $ringkasan['menunggu'] }}<small class="nilai-unit">tugas</small></div>
                 <div class="admin-metric__label">Menunggu Penilaian</div>
-                <div class="admin-metric__caption">Sudah kamu kumpulkan, belum diberi nilai oleh dosen.</div>
+                <div class="admin-metric__caption">Sudah Anda kumpulkan, belum diberi nilai oleh dosen.</div>
             </article>
         </section>
 
@@ -145,7 +145,7 @@
             <button type="submit" class="notif-btn notif-btn--primary">Terapkan</button>
 
             @if ($filterAktif)
-                <a href="{{ route('mahasiswa.nilai') }}" class="notif-btn">Reset</a>
+                <a href="{{ route('mahasiswa.nilai') }}" class="notif-btn">Atur Ulang</a>
             @endif
         </form>
 
@@ -155,7 +155,7 @@
                 <h2>Daftar Hasil Evaluasi</h2>
                 <span>{{ $daftar->count() }} mata kuliah &middot; {{ $daftar->sum('sks') }} SKS</span>
             </div>
-            <p class="nilai-card__hint">Klik baris untuk melihat rincian nilai tiap tugas dan feedback dosen.</p>
+            <p class="nilai-card__hint">Klik baris untuk melihat rincian nilai tiap tugas dan masukan dosen.</p>
 
             @if ($daftar->isNotEmpty())
                 <div class="nilai-table" role="table">
@@ -179,9 +179,9 @@
                                     <small>{{ $mk['dosen'] }}</small>
                                 </span>
                                 <span class="nilai-cell is-num" data-label="SKS">{{ $mk['sks'] }}</span>
-                                <span class="nilai-cell is-num" data-label="Nilai">{{ $mk['nilai'] !== null ? $fmt($mk['nilai']) : '-' }}</span>
+                                <span class="nilai-cell is-num" data-label="Nilai">{{ $mk['nilai'] !== null ? $fmt($mk['nilai']) : '—' }}</span>
                                 <span class="nilai-cell is-center" data-label="Huruf">
-                                    <span class="nilai-huruf nilai-huruf--{{ $kelasHuruf($mk['huruf']) }}">{{ $mk['huruf'] ?? '-' }}</span>
+                                    <span class="nilai-huruf nilai-huruf--{{ $kelasHuruf($mk['huruf']) }}">{{ $mk['huruf'] ?? '—' }}</span>
                                 </span>
                                 <span class="nilai-cell is-num" data-label="Mutu">
                                     @if ($mk['mutu'] !== null)
@@ -216,7 +216,7 @@
                                             </span>
                                         </div>
                                         <div class="nilai-tugas__meta">
-                                            <span>Batas {{ $r['batas'] }}</span>
+                                            <span>Batas waktu {{ $r['batas'] }}</span>
                                             @if ($r['skor'] !== null)
                                                 <span class="nilai-tugas__skor">{{ $r['skor'] }} / {{ $r['max'] }} ({{ $r['persen'] }}%)</span>
                                                 <span>Dinilai {{ $r['dinilaiPada'] }}</span>
@@ -232,10 +232,10 @@
                                         @endif
                                     </div>
                                 @empty
-                                    <p class="nilai-detail__empty">Belum ada tugas terbit di mata kuliah ini.</p>
+                                    <p class="nilai-detail__empty">Belum ada tugas diterbitkan di mata kuliah ini.</p>
                                 @endforelse
 
-                                <a class="notif-btn" href="{{ route('mahasiswa.mata-kuliah.show', $mk['id']) }}">Buka Mata Kuliah</a>
+                                <a class="notif-btn" href="{{ route('mahasiswa.mata-kuliah.show', $mk['id']) }}">Lihat Mata Kuliah</a>
                             </div>
                         </details>
                     @endforeach
@@ -250,20 +250,20 @@
                     </div>
                     <div class="nilai-total__ips">
                         <small>IP Sementara</small>
-                        <strong>{{ $ringkasan['ips'] !== null ? $fmt($ringkasan['ips']) : '-' }}</strong>
+                        <strong>{{ $ringkasan['ips'] !== null ? $fmt($ringkasan['ips']) : '—' }}</strong>
                     </div>
                 </div>
             @else
                 <div class="notif-empty">
                     <p>
                         @if ($jumlahSemua === 0)
-                            Kamu belum terdaftar di mata kuliah aktif, jadi belum ada nilai untuk ditampilkan.
+                            Anda belum terdaftar di mata kuliah aktif, jadi belum ada nilai untuk ditampilkan.
                         @else
                             Tidak ada mata kuliah yang cocok dengan filter ini.
                         @endif
                     </p>
                     @if ($filterAktif)
-                        <a class="notif-btn" href="{{ route('mahasiswa.nilai') }}">Reset filter</a>
+                        <a class="notif-btn" href="{{ route('mahasiswa.nilai') }}">Atur Ulang Filter</a>
                     @endif
                 </div>
             @endif

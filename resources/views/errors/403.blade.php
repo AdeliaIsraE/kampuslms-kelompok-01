@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Akses Ditolak - KampusLMS</title>
+    <title>Akses Ditolak — KampusLMS</title>
 
     {{-- Style dipisah ke resources/css/errors/errors.css dan dimuat lewat Vite --}}
     @vite(['resources/css/errors/errors.css'])

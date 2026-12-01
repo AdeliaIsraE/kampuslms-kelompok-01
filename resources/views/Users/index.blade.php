@@ -32,7 +32,7 @@
         <button type="submit" class="btn btn-primary">Cari</button>
 
         @if (request()->filled('q') || request()->filled('role'))
-            <a href="{{ route('admin.users.index') }}" class="btn btn-secondary">Reset</a>
+            <a href="{{ route('admin.users.index') }}" class="btn btn-secondary">Atur Ulang</a>
         @endif
     </form>
 
@@ -69,7 +69,7 @@
 
                                 <td class="col-actions">
                                     <a href="{{ route('admin.users.show', $user) }}" class="link-action">Lihat</a>
-                                    <a href="{{ route('admin.users.edit', $user) }}" class="link-action">Edit</a>
+                                    <a href="{{ route('admin.users.edit', $user) }}" class="link-action">Ubah</a>
 
                                     {{-- Tidak ada tombol hapus untuk akun sendiri --}}
                                     @unless ($user->is(auth()->user()))
@@ -77,7 +77,7 @@
                                             action="{{ route('admin.users.destroy', $user) }}"
                                             method="POST"
                                             class="inline-form"
-                                            onsubmit="return confirm('Hapus pengguna ini?')"
+                                            onsubmit="return confirm('Yakin ingin menghapus pengguna ini?')"
                                         >
                                             @csrf
                                             @method('DELETE')

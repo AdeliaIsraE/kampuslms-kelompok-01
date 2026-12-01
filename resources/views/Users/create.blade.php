@@ -4,7 +4,7 @@
     <div class="admin-form-page">
 
         <header class="admin-form-heading">
-            <p class="admin-form-eyebrow">ADMINISTRATOR / KELOLA USER</p>
+            <p class="admin-form-eyebrow">ADMINISTRATOR / KELOLA PENGGUNA</p>
             <h1>Tambah Pengguna</h1>
             <p>Tambahkan akun pengguna baru ke dalam sistem KampusLMS.</p>
         </header>
@@ -27,7 +27,7 @@
                     <h2>Informasi Pengguna</h2>
                     <p>Lengkapi informasi berikut untuk membuat akun baru.</p>
                 </div>
-                <span class="admin-form-tag">USER BARU</span>
+                <span class="admin-form-tag">PENGGUNA BARU</span>
             </div>
 
             <form
@@ -93,7 +93,7 @@
                     </label>
 
                     <select name="role" id="role" class="form-control">
-                        <option value="">-- Pilih Peran --</option>
+                        <option value="">Pilih peran</option>
                         <option value="admin" {{ old('role') === 'admin' ? 'selected' : '' }}>Admin</option>
                         <option value="dosen" {{ old('role') === 'dosen' ? 'selected' : '' }}>Dosen</option>
                         <option value="mahasiswa" {{ old('role') === 'mahasiswa' ? 'selected' : '' }}>Mahasiswa</option>
@@ -116,7 +116,7 @@
                     >
 
                     <small class="form-hint">
-                        Digunakan sebagai nama pengguna saat login dan wajib diisi untuk semua peran.
+                        Digunakan sebagai nama pengguna saat masuk dan wajib diisi untuk semua peran.
                     </small>
                 </div>
 

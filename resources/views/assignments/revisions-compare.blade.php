@@ -60,8 +60,8 @@
                             <tbody>
                                 <tr>
                                     <th scope="row">Waktu dikumpulkan</th>
-                                    <td>{{ $a->submitted_at->translatedFormat('d F Y, H:i') }}</td>
-                                    <td>{{ $b->submitted_at->translatedFormat('d F Y, H:i') }}</td>
+                                    <td>{{ \App\Support\FormatTanggal::panjang($a->submitted_at) }}</td>
+                                    <td>{{ \App\Support\FormatTanggal::panjang($b->submitted_at) }}</td>
                                 </tr>
 
                                 <tr @class(['as-compare__diff' => $beda['status']])>

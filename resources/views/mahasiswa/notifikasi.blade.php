@@ -38,7 +38,7 @@
                 </div>
             </div>
             <p class="dash-hero__sub">
-                Pantau materi dan tugas baru dari dosen serta nilai yang sudah diberikan di mata kuliah yang kamu ikuti.
+                Pantau materi dan tugas baru dari dosen serta nilai yang sudah diberikan di mata kuliah yang Anda ikuti.
             </p>
             <span class="dash-hero__status">
                 <i></i>{{ $ringkasan['belum'] }} notifikasi belum dibaca
@@ -59,7 +59,7 @@
                 </div>
                 <div class="admin-metric__number">{{ $ringkasan['belum'] }}</div>
                 <div class="admin-metric__label">Belum Dibaca</div>
-                <div class="admin-metric__caption">Notifikasi yang belum kamu tandai sudah dibaca.</div>
+                <div class="admin-metric__caption">Notifikasi yang belum Anda tandai sudah dibaca.</div>
             </article>
 
             <article class="admin-metric admin-metric--pink">
@@ -75,7 +75,7 @@
                 <div class="admin-metric__number">{{ $ringkasan['perluKumpul'] }}</div>
                 <div class="admin-metric__label">Belum Dikumpulkan</div>
                 <div class="admin-metric__caption">
-                    Tugas aktif yang belum kamu kumpulkan dan belum lewat batas waktu.
+                    Tugas aktif yang belum Anda kumpulkan dan belum lewat batas waktu.
                 </div>
             </article>
 
@@ -91,7 +91,7 @@
                 </div>
                 <div class="admin-metric__number">{{ $ringkasan['nilai'] }}</div>
                 <div class="admin-metric__label">Nilai Tersedia</div>
-                <div class="admin-metric__caption">Pengumpulan kamu yang sudah dinilai dosen.</div>
+                <div class="admin-metric__caption">Pengumpulan Anda yang sudah dinilai dosen.</div>
             </article>
 
             <article class="admin-metric admin-metric--purple">
@@ -142,7 +142,7 @@
 
                         @if ($filterAktif)
                             <a href="{{ route('mahasiswa.notifikasi', array_filter(['tab' => $tab === 'semua' ? null : $tab])) }}"
-                               class="notif-btn">Reset</a>
+                               class="notif-btn">Atur Ulang</a>
                         @endif
                     </form>
                 </div>
@@ -150,7 +150,7 @@
                 @if ($ringkasan['belum'] > 0)
                     <form method="POST" action="{{ route('mahasiswa.notifikasi.dibaca-semua') }}" class="notif-markall">
                         @csrf
-                        <button type="submit" class="notif-btn">Tandai semua dibaca ({{ $ringkasan['belum'] }})</button>
+                        <button type="submit" class="notif-btn">Tandai Semua Dibaca ({{ $ringkasan['belum'] }})</button>
                     </form>
                 @endif
 
@@ -215,7 +215,7 @@
                                             @if ($item['jenis'] === 'nilai')
                                                 Dosen sudah memberi nilai untuk tugas
                                             @elseif ($item['jenis'] === 'tugas_baru')
-                                                Tugas baru dipublikasikan:
+                                                Tugas baru diterbitkan:
                                             @elseif ($item['jenis'] === 'materi_baru')
                                                 Dosen mengunggah materi baru:
                                             @endif
@@ -225,7 +225,7 @@
                                                 <a href="{{ route('mahasiswa.mata-kuliah.show', $item['course_id']) }}">{{ $item['course_name'] }}</a>.
                                             @endif
                                             @if ($item['jenis'] === 'nilai')
-                                                Buka tugasnya untuk melihat nilai dan masukan dosen.
+                                                Lihat tugas ini untuk melihat nilai dan masukan dosen.
                                             @endif
                                         </p>
 
@@ -281,7 +281,7 @@
                             @endif
                         </p>
                         @if ($filterAktif)
-                            <a class="notif-btn" href="{{ route('mahasiswa.notifikasi', array_filter(['tab' => $tab === 'semua' ? null : $tab])) }}">Reset filter</a>
+                            <a class="notif-btn" href="{{ route('mahasiswa.notifikasi', array_filter(['tab' => $tab === 'semua' ? null : $tab])) }}">Atur Ulang Filter</a>
                         @endif
                     </div>
                 @endforelse
@@ -326,7 +326,7 @@
                     <p class="notif-card__eyebrow">PROGRES</p>
                     <h2 class="notif-card__title">Progres Pengumpulan</h2>
                     <p class="notif-card__desc">
-                        Mata kuliahmu dengan tugas terbit yang paling banyak belum kamu kumpulkan.
+                        Mata kuliahmu dengan tugas diterbitkan yang paling banyak belum Anda kumpulkan.
                     </p>
 
                     @forelse ($progres as $mk)
@@ -343,15 +343,15 @@
                             </p>
                         </div>
                     @empty
-                        <p class="notif-card__empty">Belum ada tugas terbit di mata kuliahmu.</p>
+                        <p class="notif-card__empty">Belum ada tugas diterbitkan di mata kuliah Anda.</p>
                     @endforelse
                 </section>
 
                 <section class="notif-card">
                     <p class="notif-card__eyebrow">TENGGAT</p>
-                    <h2 class="notif-card__title">Jadwal Batas Tugas</h2>
+                    <h2 class="notif-card__title">Jadwal Batas Waktu</h2>
                     <p class="notif-card__desc">
-                        Tugas yang belum kamu kumpulkan dengan batas waktu paling dekat.
+                        Tugas yang belum Anda kumpulkan dengan batas waktu paling dekat.
                     </p>
 
                     @forelse ($tenggat as $t)

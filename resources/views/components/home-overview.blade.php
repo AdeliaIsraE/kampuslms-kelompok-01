@@ -27,7 +27,7 @@
     {{-- ===== Semester overview: kartu + dropdown daftar mata kuliah ===== --}}
     <section class="home-card home-card--semester so-card">
         <div class="so-head">
-            <h2 class="home-card-title so-title">Semester overview</h2>
+            <h2 class="home-card-title so-title">Ringkasan Semester</h2>
             <span class="so-count">{{ count($mataKuliah) }}</span>
         </div>
 
@@ -65,7 +65,7 @@
                 </div>
             @else
                 <p class="semester-empty so-body">
-                    {{ $emptyText ?? (filled($semester) ? 'Belum ada mata kuliah pada semester ini.' : 'Belum ada mata kuliah yang kamu ikuti.') }}
+                    {{ $emptyText ?? (filled($semester) ? 'Belum ada mata kuliah pada semester ini.' : 'Belum ada mata kuliah yang Anda ikuti.') }}
                 </p>
             @endif
         </details>
@@ -74,7 +74,7 @@
     @if ($showCalendar)
     {{-- ===== Calendar ===== --}}
     <section class="home-card home-card--calendar">
-        <h2 class="home-card-title">Calendar</h2>
+        <h2 class="home-card-title">Kalender</h2>
 
         <div class="kal-nav">
             <button type="button" class="kal-nav-btn" id="kal-prev" aria-label="Bulan sebelumnya">&#8249;</button>
