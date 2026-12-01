@@ -45,7 +45,7 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('api-login', function (Request $request) use ($tooMany) {
             $email = $request->input('email');
             $email = is_string($email) ? Str::lower($email) : ''; // input bisa berupa array
-            $pesan = $tooMany('Terlalu banyak percobaan login. Coba lagi dalam satu menit.');
+            $pesan = $tooMany('Terlalu banyak percobaan masuk. Coba lagi dalam satu menit.');
 
             return [
                 Limit::perMinute(5)->by($email . '|' . $request->ip())->response($pesan),

@@ -1,0 +1,23 @@
+{
+    "Hello!": "Halo!",
+    "Whoops!": "Ups!",
+    "Regards": "Salam hormat",
+    "Reset Password Notification": "Pemberitahuan Atur Ulang Kata Sandi",
+    "You are receiving this email because we received a password reset request for your account.": "Anda menerima email ini karena kami menerima permintaan atur ulang kata sandi untuk akun Anda.",
+    "Reset Password": "Atur Ulang Kata Sandi",
+    "This password reset link will expire in :count minutes.": "Tautan atur ulang kata sandi ini akan kedaluwarsa dalam :count menit.",
+    "If you did not request a password reset, no further action is required.": "Jika Anda tidak meminta atur ulang kata sandi, abaikan saja email ini.",
+    "If you're having trouble clicking the \":actionText\" button, copy and paste the URL below\ninto your web browser:": "Jika tombol \":actionText\" tidak bisa diklik, salin dan tempel alamat di bawah ini\nke peramban Anda:",
+    "Verify Email Address": "Verifikasi Alamat Email",
+    "Please click the button below to verify your email address.": "Silakan klik tombol di bawah ini untuk memverifikasi alamat email Anda.",
+    "If you did not create an account, no further action is required.": "Jika Anda tidak membuat akun, abaikan saja email ini.",
+    "All rights reserved.": "Hak cipta dilindungi.",
+    "Page Not Found": "Halaman Tidak Ditemukan",
+    "Not Found": "Tidak Ditemukan",
+    "Forbidden": "Dilarang",
+    "Unauthorized": "Tidak Berwenang",
+    "Server Error": "Kesalahan Server",
+    "Service Unavailable": "Layanan Tidak Tersedia",
+    "Too Many Requests": "Terlalu Banyak Permintaan",
+    "Page Expired": "Halaman Kedaluwarsa"
+}

@@ -62,7 +62,7 @@ class AdminDashboardController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | Kirim Data ke Dashboard Admin
+        | Kirim Data ke Dasbor Admin
         |--------------------------------------------------------------------------
         */
         return view('admin.dashboard', array_merge(
