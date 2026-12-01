@@ -10,6 +10,8 @@ rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker
 cd /var/www/html
 
 # Migrasi dulu: worker butuh tabel jobs. Tanpa "|| true" agar kegagalan terlihat.
+# db:seed aman dipanggil di setiap start: DatabaseSeeder melewati dirinya sendiri bila
+# database sudah berisi akun demo, jadi hanya deploy pertama (database kosong) yang mengisi data.
 php artisan migrate --force && php artisan db:seed --force
 
 # Cache dibuat saat runtime karena variabel Railway baru tersedia di sini
