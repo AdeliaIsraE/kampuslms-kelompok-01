@@ -10,11 +10,11 @@ Repositori: https://github.com/AdeliaIsraE/kampuslms-kelompok-01
 
 | Nama | NIM | Bagian yang dikerjakan |
 |---|---|---|
-| Adelia Isra Ekaputri | 10241004 | Project Manager, Backend, dan Frontend. Deployment ke Railway (Dockerfile, queue worker lewat Supervisor, perbaikan seeder dan migrasi), notifikasi (lonceng navbar, tandai dibaca, optimasi query), login dengan email atau NIM/NIP, pendaftaran mahasiswa ke mata kuliah oleh admin, daftar tugas, perbandingan versi revisi (fitur diferensiasi), `DemoAccountSeeder`, test fitur, dan `performa.md` |
-| Andika Putra Pratama | 10241010 | Backend. Pengumpulan tugas mahasiswa dan unduh berkas lewat Policy, skrip deployment, `deployment.md`, optimasi pagination dan query mata kuliah, zona waktu, refactor JavaScript pendaftaran mahasiswa, bukti pengujian keamanan, dokumentasi integrasi, dan perapian kode dengan Pint |
-| Adelia Cyntia Renata | 10241003 | Frontend. Tampilan dashboard tiga peran, halaman notifikasi admin dan dosen, halaman rekap nilai mahasiswa, mode terang/gelap, tampilan mobile dosen dan mahasiswa, konfigurasi Tailwind/Vite, perbaikan CI, serta penyeragaman bahasa Indonesia (`lang`) |
-| Ade Putri Amanda | 10241002 | Frontend. Tampilan kelola pengguna dan mata kuliah, form tambah tugas dan materi, daftar pengumpulan, tampilan mobile admin, empty state dan pagination, halaman error 419 dan 500, serta dokumentasi debugging |
-| Alya Auralia | 10241008 | Backend dan keamanan. Tabel titik rawan IDOR, skrip uji otorisasi dan API, validasi serta pencarian pada pendaftaran mahasiswa, optimasi cache dashboard dan rekap nilai, template pull request, dan audit dokumentasi API, keamanan, performa, deployment, debugging, dan integrasi |
+| Adelia Isra Ekaputri | 10241004 | Deployment ke Railway (Dockerfile, queue worker lewat Supervisor, perbaikan seeder dan migrasi), notifikasi (lonceng navbar, tandai dibaca, optimasi query), login dengan email atau NIM/NIP, pendaftaran mahasiswa ke mata kuliah oleh admin, daftar tugas, perbandingan versi revisi (fitur diferensiasi), `DemoAccountSeeder`, test fitur, dan `performa.md` |
+| Andika Putra Pratama | 10241010 | Pengumpulan tugas mahasiswa dan unduh berkas lewat Policy, skrip deployment, `deployment.md`, optimasi pagination dan query mata kuliah, zona waktu, refactor JavaScript pendaftaran mahasiswa, bukti pengujian keamanan, dokumentasi integrasi, dan perapian kode dengan Pint |
+| Adelia Cyntia Renata | 10241003 | Tampilan dashboard tiga peran, halaman notifikasi admin dan dosen, halaman rekap nilai mahasiswa, mode terang/gelap, tampilan mobile dosen dan mahasiswa, konfigurasi Tailwind/Vite, perbaikan CI, serta penyeragaman bahasa Indonesia (`lang`) |
+| Ade Putri Amanda | 10241002 | Tampilan kelola pengguna dan mata kuliah, form tambah tugas dan materi, daftar pengumpulan, tampilan mobile admin, empty state dan pagination, halaman error 419 dan 500, serta dokumentasi debugging |
+| Alya Auralia | 10241008 | Tabel titik rawan IDOR, skrip uji otorisasi dan API, validasi serta pencarian pada pendaftaran mahasiswa, optimasi cache dashboard dan rekap nilai, template pull request, dan audit dokumentasi API, keamanan, performa, deployment, debugging, dan integrasi |
 
 ## Fitur
 
