@@ -7,7 +7,7 @@
 :root {
     /* Jarak kiri-kanan konten di HP (dipakai <main> dan footer). Naikkan angka
        tengah (vw) bila ingin lebih lega, turunkan bila ingin lebih lebar. */
-    --gutter-hp: clamp(22px, 7vw, 32px);
+    --gutter-hp: clamp(30px, 9vw, 40px);
 
     --color-bg: #FFF8F2;
     --color-surface: #FFFFFF;
