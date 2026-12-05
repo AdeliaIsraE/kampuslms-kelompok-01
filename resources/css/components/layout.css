@@ -337,6 +337,7 @@ footer.site-footer {
 @media (max-width: 640px) {
     .site-footer__inner { padding: 2rem var(--gutter-hp) 1.25rem; }
     .site-footer__brand { flex-wrap: wrap; }
+    footer.app-footer { padding: 1.5rem var(--gutter-hp); }
     .site-footer__social a { width: 46px; height: 46px; }
 }
 
@@ -430,27 +431,40 @@ header.app-header nav a.nav-bell.active {
    (menu berbentuk pil, lonceng + Keluar rata kanan).
    ========================================================= */
 @media (max-width: 760px) {
+    /* Susunan header di HP (jarak kiri-kanan sama dengan konten, --gutter-hp):
+       baris 1 = nama situs di kiri, lonceng + tema + Keluar di kanan;
+       baris 2 = menu berbentuk pil. Dengan begitu tidak ada yang terpotong,
+       berapa pun jumlah menunya (admin punya paling banyak). */
     header.app-header {
         flex-wrap: wrap;
+        justify-content: flex-start;
         align-items: center;
+        column-gap: 0.2rem;
         row-gap: 0.55rem;
-        padding: 0.8rem 1rem;
+        padding: 0.8rem var(--gutter-hp);
     }
 
+    /* <nav> "dilebur" supaya isinya bisa diatur satu per satu bersama .brand */
+    header.app-header nav { display: contents; }
+
     header.app-header .brand {
-        flex: 1 1 100%;
+        order: 1;
+        flex: 1 1 0;
+        min-width: 0;
         font-size: 1.05rem;
     }
 
-    header.app-header nav {
+    /* pemisah baris antara kontrol (baris 1) dan menu (baris 2) */
+    header.app-header::after {
+        content: "";
+        order: 3;
         flex: 1 1 100%;
-        display: flex;
-        align-items: center;
-        gap: 0.2rem;
-        min-width: 0;
+        height: 0;
     }
 
+    /* menu utama (Dasbor, Mata Kuliah, dst.) */
     header.app-header nav a {
+        order: 4;
         margin-left: 0;
         padding: 0.5rem 0.7rem;
         font-size: 0.88rem;
@@ -469,27 +483,22 @@ header.app-header nav a.nav-bell.active {
         background: rgba(255, 255, 255, 0.18);
     }
 
-    /* lonceng + Keluar didorong ke kanan */
+    /* kontrol di kanan atas: lonceng, tema, Keluar */
+    header.app-header nav a.nav-bell,
+    .theme-toggle,
+    .logout-form,
+    header.app-header nav a.nav-keluar {
+        order: 2;
+        margin-left: 0;
+    }
+
     header.app-header nav a.nav-bell {
-        margin-left: auto;
         padding: 0;
         width: 40px;
         height: 40px;
     }
 
-    .theme-toggle { margin-left: auto; width: 40px; height: 40px; }
-    header.app-header nav a.nav-bell ~ .theme-toggle { margin-left: 0; }
-
-    .logout-form {
-        margin-left: auto;
-    }
-
-    .theme-toggle ~ .logout-form { margin-left: 0; }
-
-    /* kalau ada lonceng, lonceng yang mendorong ke kanan; Keluar menempel di sebelahnya */
-    header.app-header nav a.nav-bell ~ .logout-form {
-        margin-left: 0;
-    }
+    .theme-toggle { width: 40px; height: 40px; }
 
     .logout-btn {
         padding: 0.5rem 0.7rem;
@@ -510,7 +519,7 @@ header.app-header nav a.nav-bell.active {
 
 /* HP kecil (mis. 360px): pil sedikit dirapatkan supaya muat satu baris */
 @media (max-width: 400px) {
-    header.app-header nav a,
+    header.app-header nav a:not(.nav-bell),
     .logout-btn {
         padding: 0.5rem 0.55rem;
         font-size: 0.84rem;

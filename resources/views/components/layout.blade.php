@@ -101,7 +101,7 @@
             {{-- Pengunjung belum login (mis. di halaman Tentang): "Keluar" kembali ke halaman login.
                  Berupa tautan biasa di dalam <nav>, jadi otomatis ikut gaya dan hover menu lain. --}}
             @guest
-                <a href="{{ Route::has('login') ? route('login') : url('/') }}">Keluar</a>
+                <a href="{{ Route::has('login') ? route('login') : url('/') }}" class="nav-keluar">Keluar</a>
             @endguest
 
             {{-- Sudah login: logout harus POST (dengan @csrf), jadi berupa tombol di dalam form.
