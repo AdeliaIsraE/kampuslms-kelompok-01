@@ -820,7 +820,7 @@
 
 @media (max-width: 700px) {
     .submission-page {
-        width: calc(100% - 24px);
+        width: 100%;
         margin-top: 22px;
         margin-bottom: 32px;
     }

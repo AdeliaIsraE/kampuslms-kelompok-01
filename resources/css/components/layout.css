@@ -5,6 +5,10 @@
    ========================================================= */
 
 :root {
+    /* Jarak kiri-kanan konten di HP (dipakai <main> dan footer). Naikkan angka
+       tengah (vw) bila ingin lebih lega, turunkan bila ingin lebih lebar. */
+    --gutter-hp: clamp(22px, 7vw, 32px);
+
     --color-bg: #FFF8F2;
     --color-surface: #FFFFFF;
     --color-ink: #2B1B22;
@@ -331,7 +335,7 @@ footer.site-footer {
 }
 
 @media (max-width: 640px) {
-    .site-footer__inner { padding: 2rem 1.25rem 1.25rem; }
+    .site-footer__inner { padding: 2rem var(--gutter-hp) 1.25rem; }
     .site-footer__brand { flex-wrap: wrap; }
     .site-footer__social a { width: 46px; height: 46px; }
 }
@@ -500,7 +504,7 @@ header.app-header nav a.nav-bell.active {
     }
 
     main {
-        padding: 1.5rem 1rem 3rem;
+        padding: 1.5rem var(--gutter-hp) 3rem;
     }
 }
 
