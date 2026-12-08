@@ -134,7 +134,10 @@ class CourseController extends Controller
                     })
                     ->orderBy('name')
                     ->paginate(20)
-                    ->withQueryString();
+                    ->withQueryString()
+                    // Setelah pindah halaman, layar langsung turun ke bagian
+                    // "Tambah Mahasiswa" (id="tambah-mahasiswa" di show.blade.php).
+                    ->fragment('tambah-mahasiswa');
             }
         }
 
