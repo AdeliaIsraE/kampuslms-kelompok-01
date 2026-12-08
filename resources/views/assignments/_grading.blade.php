@@ -29,7 +29,7 @@
         @endif
 
         @if ($submissions->isEmpty())
-            <p class="gr-empty">Belum ada pengumpulan untuk tugas ini.</p>
+            <p class="gr-empty">Belum ada mahasiswa yang mengumpulkan tugas ini. Daftar pengumpulan akan ditampilkan pada halaman ini setelah mahasiswa mengirimkan berkas tugas.</p>
         @else
             <div class="gr-list">
                 @foreach ($submissions as $submission)

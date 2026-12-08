@@ -81,5 +81,6 @@
         semester=""
         :mata-kuliah="$mataKuliahSemester"
         :show-calendar="false"
+        empty-text="Anda belum terdaftar pada mata kuliah apa pun. Daftar mata kuliah akan ditampilkan di halaman ini setelah admin mendaftarkan Anda ke mata kuliah."
     />
 </x-layout>

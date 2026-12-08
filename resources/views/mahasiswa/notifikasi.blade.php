@@ -273,7 +273,7 @@
                     <div class="notif-empty">
                         <p>
                             @if ($ringkasan['total'] === 0)
-                                Belum ada notifikasi. Notifikasi muncul saat dosen mengunggah materi, menerbitkan tugas baru, atau memberi nilai.
+                                Belum ada notifikasi. Notifikasi akan ditampilkan di halaman ini saat dosen mengunggah materi, menerbitkan tugas baru, atau memberikan nilai.
                             @elseif ($filterAktif)
                                 Tidak ada notifikasi pada periode ini.
                             @else
@@ -343,7 +343,7 @@
                             </p>
                         </div>
                     @empty
-                        <p class="notif-card__empty">Belum ada tugas diterbitkan di mata kuliah Anda.</p>
+                        <p class="notif-card__empty">Belum ada tugas yang diterbitkan pada mata kuliah yang Anda ikuti. Progres pengumpulan akan ditampilkan di sini setelah dosen menerbitkan tugas.</p>
                     @endforelse
                 </section>
 
@@ -364,7 +364,7 @@
                             <span class="notif-deadline__left">{{ $t['tanggal'] }} &middot; {{ $t['sisa'] }}</span>
                         </a>
                     @empty
-                        <p class="notif-card__empty">Tidak ada tugas yang menunggu dikumpulkan.</p>
+                        <p class="notif-card__empty">Belum ada tugas yang perlu dikumpulkan. Tugas dengan batas waktu mendatang akan ditampilkan di sini setelah dosen menerbitkannya.</p>
                     @endforelse
                 </section>
             </aside>

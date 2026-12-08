@@ -159,6 +159,6 @@
         semester=""
         :mata-kuliah="$mataKuliahSemester"
         :show-calendar="false"
-        empty-text="Belum ada mata kuliah yang Anda ampu."
+        empty-text="Anda belum mendapatkan penugasan untuk mengampu mata kuliah. Daftar mata kuliah akan ditampilkan di halaman ini setelah Anda mendapatkan penugasan."
     />
 </x-layout>

@@ -267,11 +267,11 @@
                     <div class="notif-empty">
                         <p>
                             @if ($mataKuliah->isEmpty())
-                                Anda belum mengampu mata kuliah, jadi belum ada pengumpulan untuk ditampilkan.
+                                Anda belum mendapatkan penugasan untuk mengampu mata kuliah. Pengumpulan tugas akan ditampilkan di halaman ini setelah Anda mendapatkan penugasan.
                             @elseif ($filterAktif)
                                 Tidak ada pengumpulan yang cocok dengan filter ini.
                             @else
-                                Belum ada pengumpulan pada periode ini.
+                                Belum ada pengumpulan tugas pada periode ini. Pengumpulan mahasiswa akan ditampilkan di halaman ini setelah tugas dikumpulkan.
                             @endif
                         </p>
                         @if ($filterAktif)
