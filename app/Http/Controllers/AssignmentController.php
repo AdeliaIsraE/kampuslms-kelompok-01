@@ -64,7 +64,11 @@ class AssignmentController extends Controller
             ->with('course')
             ->when($this->role() === 'mahasiswa',
                 fn ($q) => $q->where('status', 'published'))
-            ->orderBy('due_at')
+            // Tugas terbaru ditampilkan lebih dahulu agar tugas yang baru
+            // dibuat tidak tersembunyi di halaman berikutnya hanya karena
+            // deadline-nya lebih jauh daripada tugas-tugas lama.
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
             ->paginate(10)
             ->withQueryString();
 
