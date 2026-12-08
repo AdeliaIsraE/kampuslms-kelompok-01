@@ -232,7 +232,7 @@
                             @if ($filterAktif)
                                 Tidak ada aktivitas yang cocok dengan filter ini.
                             @else
-                                Belum ada aktivitas pada periode ini.
+                                Belum ada aktivitas pada periode ini. Aktivitas materi dan tugas akan ditampilkan di sini setelah tersedia.
                             @endif
                         </p>
                         @if ($filterAktif)

@@ -75,11 +75,11 @@
             @if ($isFiltering)
                 <p>Tidak ada mata kuliah yang cocok dengan pencarian Anda.</p>
             @elseif ($user->role === 'mahasiswa')
-                <p>Belum ada mata kuliah aktif yang Anda ikuti.</p>
+                <p>Anda belum terdaftar pada mata kuliah apa pun. Daftar mata kuliah akan ditampilkan di halaman ini setelah admin mendaftarkan Anda ke mata kuliah.</p>
             @elseif ($user->role === 'dosen')
-                <p>Anda belum ditugaskan mengampu mata kuliah mana pun.</p>
+                <p>Anda belum mendapatkan penugasan untuk mengampu mata kuliah. Daftar mata kuliah akan ditampilkan di halaman ini setelah Anda mendapatkan penugasan.</p>
             @else
-                <p>Belum ada data mata kuliah.</p>
+                <p>Belum ada mata kuliah yang ditambahkan. Silakan klik tombol "+ Tambah Mata Kuliah" untuk menambahkan mata kuliah pertama.</p>
             @endif
         </section>
     @else

@@ -23,7 +23,11 @@
 
     @if ($assignments->isEmpty())
         <section class="mk-empty">
-            <p>Belum ada tugas untuk mata kuliah ini.</p>
+            @if ($canCreate)
+                <p>Belum ada tugas untuk mata kuliah ini. Klik tombol "+ Tambah Tugas" untuk menambahkan tugas pertama pada mata kuliah ini.</p>
+            @else
+                <p>Belum ada tugas untuk mata kuliah ini. Tugas akan ditampilkan di halaman ini setelah dosen pengampu menambahkannya.</p>
+            @endif
         </section>
     @else
         <div class="mk-list">

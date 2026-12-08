@@ -596,7 +596,7 @@
                 </div>
             @empty
                 <div class="admin-course-empty">
-                    Belum ada mata kuliah yang tersedia.
+                    Belum ada mata kuliah yang tersedia. Silakan tambahkan mata kuliah melalui menu "Kelola Mata Kuliah" untuk menampilkan daftar mata kuliah di halaman ini.
                 </div>
             @endforelse
         </div>

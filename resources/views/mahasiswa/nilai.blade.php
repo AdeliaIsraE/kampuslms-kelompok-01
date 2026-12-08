@@ -232,7 +232,7 @@
                                         @endif
                                     </div>
                                 @empty
-                                    <p class="nilai-detail__empty">Belum ada tugas diterbitkan di mata kuliah ini.</p>
+                                    <p class="nilai-detail__empty">Belum ada tugas yang diterbitkan pada mata kuliah ini. Daftar tugas dan nilai akan ditampilkan di halaman ini setelah dosen menerbitkan tugas.</p>
                                 @endforelse
 
                                 <a class="notif-btn" href="{{ route('mahasiswa.mata-kuliah.show', $mk['id']) }}">Lihat Mata Kuliah</a>
@@ -257,7 +257,7 @@
                 <div class="notif-empty">
                     <p>
                         @if ($jumlahSemua === 0)
-                            Anda belum terdaftar di mata kuliah aktif, jadi belum ada nilai untuk ditampilkan.
+                            Anda belum terdaftar pada mata kuliah aktif apa pun. Daftar nilai akan ditampilkan di halaman ini setelah admin mendaftarkan Anda ke mata kuliah.
                         @else
                             Tidak ada mata kuliah yang cocok dengan filter ini.
                         @endif

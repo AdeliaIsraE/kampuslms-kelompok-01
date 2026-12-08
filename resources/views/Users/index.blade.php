@@ -1,4 +1,3 @@
-
 <x-layout title="Kelola Pengguna">
 
     <div class="users-header">
@@ -105,7 +104,7 @@
                 </p>
             @else
                 <p class="users-empty">
-                    Belum ada pengguna yang terdaftar.
+                    Belum ada pengguna yang terdaftar. Silakan klik tombol "+ Tambah Pengguna" untuk menambahkan pengguna pertama.
                 </p>
             @endif
 

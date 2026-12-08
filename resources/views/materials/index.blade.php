@@ -23,7 +23,11 @@
 
     @if ($materials->isEmpty())
         <section class="mk-empty">
-            <p>Belum ada materi untuk mata kuliah ini.</p>
+            @if ($canCreate)
+                <p>Belum ada materi untuk mata kuliah ini. Silakan klik tombol "+ Tambah Materi" untuk menambahkan materi pertama.</p>
+            @else
+                <p>Belum ada materi untuk mata kuliah ini. Materi akan ditampilkan di halaman ini setelah dosen pengampu mengunggahnya.</p>
+            @endif
         </section>
     @else
         <div class="mk-list">

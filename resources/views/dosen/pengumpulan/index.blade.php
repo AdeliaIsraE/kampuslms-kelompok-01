@@ -196,7 +196,7 @@
                 <div class="submission-empty">
                     <span class="empty-icon" aria-hidden="true">⌕</span>
                     <strong>Belum ada tugas yang diterbitkan</strong>
-                    <p>Tugas berstatus draf tidak muncul di sini.</p>
+                    <p>Pastikan tugas telah diterbitkan agar mahasiswa dapat mengumpulkan tugas dan dosen dapat memantau pengumpulan tugas mahasiswa melalui halaman ini.</p>
                 </div>
 
             @elseif (! $selected)
