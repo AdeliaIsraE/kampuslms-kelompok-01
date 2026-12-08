@@ -81,27 +81,51 @@ class JumlahNotifikasi
     }
 
     /**
-     * Semua aktivitas yang masih tampil di Pusat Notifikasi admin (belum ditandai dibaca), dalam SATU query.
+     * Semua aktivitas yang masih tampil di Pusat Notifikasi admin
+     * (materi, tugas terbit, dan pengumpulan mahasiswa) yang belum dibaca.
      *
-     * Hanya materi dan tugas terbit. Tabel submissions sengaja tidak disentuh: angka ini
-     * dihitung setiap 30 detik per admin (polling lonceng), dan pengumpulan mahasiswa se-kampus
-     * jumlahnya besar serta membuat angka lonceng selalu penuh.
+     * Ketiga sumber dihitung dalam satu query agar angka lonceng sama dengan
+     * tab "Semua Aktivitas" pada halaman Pusat Notifikasi admin.
      */
     public static function adminBelumDibaca(User $admin): int
     {
         $batas = self::batasDibacaAdmin($admin);
 
-        $query = DB::query()
+        $baris = DB::query()
             ->selectSub(
-                self::tanpaDitandai(Material::query()->when($batas, fn ($q) => $q->where('created_at', '>', $batas)), $admin->id, 'materi', 'materials.id')->selectRaw('count(*)'),
+                self::tanpaDitandai(
+                    Material::query()->when($batas, fn ($q) => $q->where('created_at', '>', $batas)),
+                    (int) $admin->id,
+                    'materi',
+                    'materials.id'
+                )->selectRaw('count(*)'),
                 'aktivitas_materi'
             )
             ->selectSub(
-                self::tanpaDitandai(Assignment::where('status', 'published')->when($batas, fn ($q) => $q->where('created_at', '>', $batas)), $admin->id, 'tugas', 'assignments.id')->selectRaw('count(*)'),
+                self::tanpaDitandai(
+                    Assignment::query()
+                        ->where('status', 'published')
+                        ->when($batas, fn ($q) => $q->where('created_at', '>', $batas)),
+                    (int) $admin->id,
+                    'tugas',
+                    'assignments.id'
+                )->selectRaw('count(*)'),
                 'aktivitas_tugas'
-            );
+            )
+            ->selectSub(
+                self::tanpaDitandai(
+                    Submission::query()->when($batas, fn ($q) => $q->where('submitted_at', '>', $batas)),
+                    (int) $admin->id,
+                    'pengumpulan',
+                    'submissions.id'
+                )->selectRaw('count(*)'),
+                'aktivitas_pengumpulan'
+            )
+            ->first();
 
-        return self::jumlahkan($query->first());
+        return (int) $baris->aktivitas_materi
+            + (int) $baris->aktivitas_tugas
+            + (int) $baris->aktivitas_pengumpulan;
     }
 
     /**
