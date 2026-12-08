@@ -154,11 +154,11 @@
 
                     {{-- Form tambah mahasiswa --}}
                     @if ($canEnroll)
-                        <h3 class="mk-enroll-subtitle">Tambah Mahasiswa</h3>
+                        <h3 class="mk-enroll-subtitle" id="tambah-mahasiswa">Tambah Mahasiswa</h3>
 
                         {{-- Form pencarian mahasiswa --}}
                         <form
-                            action="{{ route($routePrefix . '.show', $mataKuliah) }}"
+                            action="{{ route($routePrefix . '.show', $mataKuliah) }}#tambah-mahasiswa"
                             method="GET"
                             id="mk-student-search-form"
                         >
@@ -234,7 +234,7 @@
                                             min($available->lastPage(), $available->currentPage() + 2)
                                         ) as $page => $url)
                                             @if ($page == $available->currentPage())
-                                                <span class="mk-page-active">{{ $page }}</span>
+                                                <span class="mk-page-active" aria-current="page">{{ $page }}</span>
                                             @else
                                                 <a href="{{ $url }}" class="mk-page-link">{{ $page }}</a>
                                             @endif
@@ -243,10 +243,10 @@
                                         {{-- Tombol selanjutnya --}}
                                         @if ($available->hasMorePages())
                                             <a href="{{ $available->nextPageUrl() }}" class="mk-page-link">
-                                                Selanjutnya
+                                                Berikutnya
                                             </a>
                                         @else
-                                            <span class="mk-page-disabled">Selanjutnya</span>
+                                            <span class="mk-page-disabled">Berikutnya</span>
                                         @endif
 
                                     </nav>
